@@ -1,0 +1,397 @@
+/* ============================================
+   DIVINE SEBUKPOR — PREMIUM PORTFOLIO
+   Interactive Layer
+   ============================================ */
+
+document.addEventListener('DOMContentLoaded', () => {
+    'use strict';
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isTouchDevice = window.matchMedia('(pointer: coarse)').matches;
+
+    /* ─── Custom Cursor ─── */
+    if (!isTouchDevice && !prefersReducedMotion) {
+        const cursor = document.querySelector('.cursor');
+        const follower = document.querySelector('.cursor-follower');
+        let mouseX = 0, mouseY = 0;
+        let cursorX = 0, cursorY = 0;
+        let followerX = 0, followerY = 0;
+
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+        });
+
+        function animateCursor() {
+            cursorX += (mouseX - cursorX) * 0.2;
+            cursorY += (mouseY - cursorY) * 0.2;
+            followerX += (mouseX - followerX) * 0.1;
+            followerY += (mouseY - followerY) * 0.1;
+
+            cursor.style.left = cursorX + 'px';
+            cursor.style.top = cursorY + 'px';
+            follower.style.left = followerX + 'px';
+            follower.style.top = followerY + 'px';
+
+            requestAnimationFrame(animateCursor);
+        }
+        animateCursor();
+
+        document.querySelectorAll('a, button, .magnetic-btn, .showcase-card, .exp-card, .bento-card, .research-card, .award-card').forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                cursor.classList.add('hover');
+                follower.classList.add('hover');
+            });
+            el.addEventListener('mouseleave', () => {
+                cursor.classList.remove('hover');
+                follower.classList.remove('hover');
+            });
+        });
+    }
+
+    /* ─── Scroll Progress ─── */
+    const scrollProgressBar = document.querySelector('.scroll-progress-bar');
+    function updateScrollProgress() {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+        scrollProgressBar.style.width = progress + '%';
+    }
+    window.addEventListener('scroll', updateScrollProgress, { passive: true });
+
+    /* ─── Header Scroll Effect ─── */
+    const header = document.getElementById('header');
+    let lastScroll = 0;
+    function updateHeader() {
+        const currentScroll = window.scrollY;
+        if (currentScroll > 50) {
+            header.classList.add('scrolled');
+        } else {
+            header.classList.remove('scrolled');
+        }
+        lastScroll = currentScroll;
+    }
+    window.addEventListener('scroll', updateHeader, { passive: true });
+
+    /* ─── Mobile Menu ─── */
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+    function toggleMenu() {
+        const isOpen = menuToggle.classList.toggle('active');
+        mobileMenu.classList.toggle('active');
+        menuToggle.setAttribute('aria-expanded', isOpen);
+        mobileMenu.setAttribute('aria-hidden', !isOpen);
+        document.body.style.overflow = isOpen ? 'hidden' : '';
+    }
+
+    menuToggle.addEventListener('click', toggleMenu);
+    mobileNavLinks.forEach(link => link.addEventListener('click', () => {
+        if (menuToggle.classList.contains('active')) toggleMenu();
+    }));
+
+    /* ─── Scroll Spy ─── */
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    function updateActiveNav() {
+        const scrollPos = window.scrollY + 200;
+        sections.forEach(section => {
+            const top = section.offsetTop;
+            const height = section.offsetHeight;
+            const id = section.getAttribute('id');
+            if (scrollPos >= top && scrollPos < top + height) {
+                navLinks.forEach(link => {
+                    link.classList.toggle('active', link.getAttribute('data-section') === id);
+                });
+            }
+        });
+    }
+    window.addEventListener('scroll', updateActiveNav, { passive: true });
+
+    /* ─── Intersection Observer for Reveals ─── */
+    const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                revealObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+    document.querySelectorAll('.reveal, .stagger-children').forEach(el => {
+        revealObserver.observe(el);
+    });
+
+    /* ─── Animated Counters ─── */
+    const counterObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const counters = entry.target.querySelectorAll('.metric-value[data-count]');
+                counters.forEach(counter => {
+                    const target = parseInt(counter.getAttribute('data-count'));
+                    const duration = 2000;
+                    const startTime = performance.now();
+                    const suffix = counter.nextElementSibling?.textContent || '';
+
+                    function updateCounter(currentTime) {
+                        const elapsed = currentTime - startTime;
+                        const progress = Math.min(elapsed / duration, 1);
+                        const easeOut = 1 - Math.pow(1 - progress, 3);
+                        const current = Math.floor(easeOut * target);
+                        counter.textContent = current;
+                        if (progress < 1) {
+                            requestAnimationFrame(updateCounter);
+                        } else {
+                            counter.textContent = target;
+                        }
+                    }
+                    requestAnimationFrame(updateCounter);
+                });
+                counterObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.5 });
+
+    const metricsContainer = document.querySelector('.hero-metrics');
+    if (metricsContainer) counterObserver.observe(metricsContainer);
+
+    /* ─── Experience Accordion ─── */
+    document.querySelectorAll('.exp-toggle').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const card = btn.closest('.exp-card');
+            const details = card.querySelector('.exp-details');
+            const isOpen = btn.getAttribute('aria-expanded') === 'true';
+
+            btn.setAttribute('aria-expanded', !isOpen);
+            details.hidden = isOpen;
+
+            // Allow transition
+            requestAnimationFrame(() => {
+                if (!isOpen) {
+                    details.classList.add('open');
+                    btn.querySelector('.toggle-text').textContent = 'Hide details';
+                } else {
+                    details.classList.remove('open');
+                    btn.querySelector('.toggle-text').textContent = 'View details';
+                }
+            });
+        });
+    });
+
+    /* ─── Project Filtering ─── */
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.showcase-card');
+
+    filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const filter = btn.dataset.filter;
+
+            filterBtns.forEach(b => {
+                b.classList.remove('active');
+                b.setAttribute('aria-selected', 'false');
+            });
+            btn.classList.add('active');
+            btn.setAttribute('aria-selected', 'true');
+
+            projectCards.forEach(card => {
+                const category = card.dataset.category;
+                const shouldShow = filter === 'all' || category === filter;
+
+                if (shouldShow) {
+                    card.style.display = '';
+                    requestAnimationFrame(() => {
+                        card.style.opacity = '1';
+                        card.style.transform = 'translateY(0)';
+                    });
+                } else {
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateY(20px)';
+                    setTimeout(() => { card.style.display = 'none'; }, 300);
+                }
+            });
+        });
+    });
+
+    /* ─── Publication Toggle ─── */
+    const pubToggle = document.querySelector('.pub-toggle');
+    const pubAbstract = document.getElementById('pub-abstract');
+    if (pubToggle && pubAbstract) {
+        pubToggle.addEventListener('click', () => {
+            const isOpen = pubToggle.getAttribute('aria-expanded') === 'true';
+            pubToggle.setAttribute('aria-expanded', !isOpen);
+            pubAbstract.classList.toggle('expanded');
+            pubToggle.querySelector('.toggle-text').textContent = isOpen ? 'Expand abstract' : 'Collapse abstract';
+        });
+    }
+
+    /* ─── Copy DOI ─── */
+    const copyDoiBtn = document.getElementById('copyDoi');
+    if (copyDoiBtn) {
+        copyDoiBtn.addEventListener('click', () => {
+            const doi = '10.3390/diagnostics15233066';
+            navigator.clipboard.writeText(doi).then(() => {
+                const originalText = copyDoiBtn.querySelector('span').textContent;
+                copyDoiBtn.querySelector('span').textContent = 'Copied!';
+                copyDoiBtn.classList.add('copied');
+                setTimeout(() => {
+                    copyDoiBtn.querySelector('span').textContent = originalText;
+                    copyDoiBtn.classList.remove('copied');
+                }, 2000);
+            });
+        });
+    }
+
+    /* ─── Magnetic Buttons ─── */
+    if (!isTouchDevice && !prefersReducedMotion) {
+        document.querySelectorAll('.magnetic-btn').forEach(btn => {
+            btn.addEventListener('mousemove', (e) => {
+                const rect = btn.getBoundingClientRect();
+                const x = e.clientX - rect.left - rect.width / 2;
+                const y = e.clientY - rect.top - rect.height / 2;
+                btn.style.transform = `translate(${x * 0.2}px, ${y * 0.2}px)`;
+            });
+            btn.addEventListener('mouseleave', () => {
+                btn.style.transform = 'translate(0, 0)';
+            });
+        });
+    }
+
+    /* ─── Button Ripple Effect ─── */
+    document.querySelectorAll('.btn').forEach(btn => {
+        btn.addEventListener('click', function(e) {
+            const rect = this.getBoundingClientRect();
+            const ripple = document.createElement('span');
+            ripple.classList.add('ripple');
+            const size = Math.max(rect.width, rect.height);
+            ripple.style.width = ripple.style.height = size + 'px';
+            ripple.style.left = (e.clientX - rect.left - size / 2) + 'px';
+            ripple.style.top = (e.clientY - rect.top - size / 2) + 'px';
+            this.appendChild(ripple);
+            setTimeout(() => ripple.remove(), 600);
+        });
+    });
+
+    /* ─── Form Handling ─── */
+    const contactForm = document.getElementById('contactForm');
+    if (contactForm) {
+        contactForm.addEventListener('submit', (e) => {
+            const submitBtn = contactForm.querySelector('.btn-submit');
+            const originalContent = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<span>Sending...</span><i class="fas fa-spinner fa-spin" aria-hidden="true"></i>';
+            submitBtn.disabled = true;
+
+            // Formspree handles the actual submission
+            setTimeout(() => {
+                submitBtn.innerHTML = '<span>Sent!</span><i class="fas fa-check" aria-hidden="true"></i>';
+                submitBtn.classList.add('success');
+                setTimeout(() => {
+                    submitBtn.innerHTML = originalContent;
+                    submitBtn.disabled = false;
+                    submitBtn.classList.remove('success');
+                }, 3000);
+            }, 1500);
+        });
+    }
+
+    /* ─── Back to Top ─── */
+    const backToTop = document.getElementById('backToTop');
+    function toggleBackToTop() {
+        if (window.scrollY > 600) {
+            backToTop.classList.add('visible');
+        } else {
+            backToTop.classList.remove('visible');
+        }
+    }
+    window.addEventListener('scroll', toggleBackToTop, { passive: true });
+    backToTop.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+    });
+
+    /* ─── Smooth Scroll for Anchor Links ─── */
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const targetId = this.getAttribute('href');
+            if (targetId === '#') return;
+            const target = document.querySelector(targetId);
+            if (target) {
+                e.preventDefault();
+                const offset = 100;
+                const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - offset;
+                window.scrollTo({
+                    top: targetPosition,
+                    behavior: prefersReducedMotion ? 'auto' : 'smooth'
+                });
+            }
+        });
+    });
+
+    /* ─── Parallax Effects ─── */
+    if (!prefersReducedMotion) {
+        const parallaxElements = document.querySelectorAll('.hero-gradient, .portrait-glow');
+        window.addEventListener('scroll', () => {
+            const scrollY = window.scrollY;
+            parallaxElements.forEach(el => {
+                const speed = el.classList.contains('hero-gradient') ? 0.3 : 0.1;
+                el.style.transform = `translateY(${scrollY * speed}px)`;
+            });
+        }, { passive: true });
+    }
+
+    /* ─── Accuracy Ring Animation ─── */
+    const ringObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const rings = entry.target.querySelectorAll('.ring-progress');
+                rings.forEach(ring => {
+                    const finalOffset = ring.getAttribute('stroke-dashoffset');
+                    ring.style.strokeDashoffset = '94.2';
+                    requestAnimationFrame(() => {
+                        ring.style.transition = 'stroke-dashoffset 1.5s cubic-bezier(0.16, 1, 0.3, 1)';
+                        ring.style.strokeDashoffset = finalOffset;
+                    });
+                });
+                ringObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.3 });
+
+    document.querySelectorAll('.showcase-card').forEach(card => ringObserver.observe(card));
+
+    /* ─── Keyboard Navigation Enhancement ─── */
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && menuToggle.classList.contains('active')) {
+            toggleMenu();
+        }
+    });
+
+    /* ─── Initialize ─── */
+    updateScrollProgress();
+    updateHeader();
+    updateActiveNav();
+
+    // Add reveal classes to elements
+    document.querySelectorAll('.section-header, .bento-card, .exp-card, .showcase-card, .research-card, .award-card, .pub-card, .das-feature-row, .contact-method').forEach((el, i) => {
+        el.classList.add('reveal');
+        if (i % 5 === 0) el.classList.add('reveal-delay-1');
+        if (i % 5 === 1) el.classList.add('reveal-delay-2');
+        if (i % 5 === 2) el.classList.add('reveal-delay-3');
+        if (i % 5 === 3) el.classList.add('reveal-delay-4');
+        if (i % 5 === 4) el.classList.add('reveal-delay-5');
+    });
+
+    document.querySelectorAll('.experience-list, .projects-showcase, .research-grid, .awards-grid, .das-features').forEach(el => {
+        el.classList.add('stagger-children');
+    });
+
+    // Trigger initial reveal check
+    setTimeout(() => {
+        document.querySelectorAll('.reveal, .stagger-children').forEach(el => {
+            const rect = el.getBoundingClientRect();
+            if (rect.top < window.innerHeight) {
+                el.classList.add('visible');
+            }
+        });
+    }, 100);
+});

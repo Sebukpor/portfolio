@@ -3,1851 +3,678 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Divine Sebukpor - AI Researcher & Healthcare Innovator transforming global healthcare through AI-powered diagnostics.">
-    <title>Divine Sebukpor | AI Researcher & Healthcare Innovator</title>
-    
-    <!-- Fonts -->
+    <meta name="description" content="Divine Sebukpor — AI Founder, Healthcare Innovator, and Research Scientist building accessible diagnostic solutions.">
+    <meta name="theme-color" content="#09090B">
+    <title>Divine Sebukpor — AI Founder & Healthcare Innovator</title>
+    <link rel="icon" href="images/favicon.ico" type="image/x-icon">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-    
-    <!-- Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-    <style>
-        /* ============================================
-           DESIGN SYSTEM & VARIABLES
-           ============================================ */
-        :root {
-            --bg-primary: #09090B;
-            --bg-surface: #111113;
-            --bg-card: #18181B;
-            --border-color: rgba(255, 255, 255, 0.08);
-            --border-hover: rgba(255, 255, 255, 0.15);
-            --text-primary: #FAFAFA;
-            --text-secondary: #A1A1AA;
-            --accent: #3B82F6;
-            --accent-glow: rgba(59, 130, 246, 0.15);
-            --success: #10B981;
-            
-            --font-display: 'Space Grotesk', sans-serif;
-            --font-body: 'Inter', sans-serif;
-            
-            --radius-sm: 8px;
-            --radius-md: 12px;
-            --radius-lg: 16px;
-            --radius-xl: 24px;
-            
-            --transition-base: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            --transition-spring: 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
-        }
-
-        /* ============================================
-           RESET & BASE
-           ============================================ */
-        *, *::before, *::after {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-            font-size: 16px;
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-        }
-
-        body {
-            background-color: var(--bg-primary);
-            color: var(--text-primary);
-            font-family: var(--font-body);
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
-
-        ::selection {
-            background: var(--accent);
-            color: white;
-        }
-
-        :focus-visible {
-            outline: 2px solid var(--accent);
-            outline-offset: 4px;
-            border-radius: 4px;
-        }
-
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: var(--bg-primary);
-        }
-        ::-webkit-scrollbar-thumb {
-            background: var(--bg-card);
-            border-radius: 4px;
-            border: 1px solid var(--border-color);
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: var(--text-secondary);
-        }
-
-        /* Scroll Progress */
-        .scroll-progress {
-            position: fixed;
-            top: 0;
-            left: 0;
-            height: 2px;
-            background: var(--accent);
-            z-index: 10000;
-            width: 0%;
-            transition: width 0.1s linear;
-        }
-
-        /* ============================================
-           TYPOGRAPHY
-           ============================================ */
-        h1, h2, h3, h4, h5, h6 {
-            font-family: var(--font-display);
-            font-weight: 600;
-            line-height: 1.1;
-            letter-spacing: -0.02em;
-            color: var(--text-primary);
-        }
-
-        .display-xl {
-            font-size: clamp(3rem, 6vw, 4.5rem);
-            font-weight: 700;
-            line-height: 1.05;
-        }
-
-        .display-lg {
-            font-size: clamp(2rem, 4vw, 3rem);
-            font-weight: 600;
-        }
-
-        .text-gradient {
-            background: linear-gradient(135deg, #FAFAFA 0%, #A1A1AA 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .text-accent { color: var(--accent); }
-        .text-secondary { color: var(--text-secondary); }
-        .text-success { color: var(--success); }
-
-        /* ============================================
-           LAYOUT UTILITIES
-           ============================================ */
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 24px;
-        }
-
-        .section {
-            padding: 120px 0;
-            position: relative;
-        }
-
-        .section-header {
-            margin-bottom: 64px;
-        }
-
-        .section-label {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            font-family: var(--font-display);
-            font-size: 0.875rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            color: var(--accent);
-            margin-bottom: 16px;
-        }
-
-        .section-label::before {
-            content: '';
-            width: 24px;
-            height: 2px;
-            background: var(--accent);
-        }
-
-        /* ============================================
-           COMPONENTS
-           ============================================ */
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            padding: 14px 28px;
-            border-radius: var(--radius-md);
-            font-family: var(--font-display);
-            font-weight: 500;
-            font-size: 0.95rem;
-            text-decoration: none;
-            transition: all var(--transition-base);
-            cursor: pointer;
-            border: 1px solid transparent;
-        }
-
-        .btn-primary {
-            background: var(--accent);
-            color: white;
-        }
-
-        .btn-primary:hover {
-            background: #2563EB;
-            transform: translateY(-2px);
-            box-shadow: 0 10px 30px -10px var(--accent-glow);
-        }
-
-        .btn-secondary {
-            background: transparent;
-            border-color: var(--border-color);
-            color: var(--text-primary);
-        }
-
-        .btn-secondary:hover {
-            border-color: var(--border-hover);
-            background: var(--bg-surface);
-            transform: translateY(-2px);
-        }
-
-        .btn-sm {
-            padding: 10px 20px;
-            font-size: 0.875rem;
-        }
-
-        .card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius-lg);
-            padding: 32px;
-            transition: all var(--transition-base);
-        }
-
-        .card:hover {
-            border-color: var(--border-hover);
-            transform: translateY(-4px);
-        }
-
-        .tag {
-            display: inline-flex;
-            align-items: center;
-            padding: 6px 12px;
-            background: rgba(59, 130, 246, 0.1);
-            color: var(--accent);
-            font-size: 0.8rem;
-            font-weight: 600;
-            border-radius: 99px;
-            border: 1px solid rgba(59, 130, 246, 0.2);
-        }
-
-        /* ============================================
-           HEADER & NAVIGATION
-           ============================================ */
-        .header {
-            position: fixed;
-            top: 24px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: calc(100% - 48px);
-            max-width: 1200px;
-            z-index: 1000;
-            background: rgba(9, 9, 11, 0.8);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius-xl);
-            padding: 12px 24px;
-            transition: all var(--transition-base);
-        }
-
-        .header-inner {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .logo {
-            font-family: var(--font-display);
-            font-size: 1.25rem;
-            font-weight: 700;
-            color: var(--text-primary);
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 32px;
-            list-style: none;
-        }
-
-        .nav-link {
-            font-size: 0.9rem;
-            font-weight: 500;
-            color: var(--text-secondary);
-            text-decoration: none;
-            transition: color var(--transition-base);
-            position: relative;
-        }
-
-        .nav-link::after {
-            content: '';
-            position: absolute;
-            bottom: -4px;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: var(--accent);
-            transition: width var(--transition-base);
-        }
-
-        .nav-link:hover, .nav-link.active {
-            color: var(--text-primary);
-        }
-
-        .nav-link.active::after {
-            width: 100%;
-        }
-
-        .mobile-menu-btn {
-            display: none;
-            background: none;
-            border: none;
-            color: var(--text-primary);
-            font-size: 1.25rem;
-            cursor: pointer;
-        }
-
-        /* ============================================
-           HERO SECTION
-           ============================================ */
-        .hero {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            padding-top: 120px;
-        }
-
-        .hero-grid {
-            display: grid;
-            grid-template-columns: 1.2fr 1fr;
-            gap: 64px;
-            align-items: center;
-        }
-
-        .hero-greeting {
-            font-family: var(--font-display);
-            font-size: 1.1rem;
-            font-weight: 500;
-            color: var(--accent);
-            margin-bottom: 16px;
-        }
-
-        .hero-title {
-            margin-bottom: 24px;
-        }
-
-        .hero-description {
-            font-size: 1.125rem;
-            color: var(--text-secondary);
-            max-width: 540px;
-            margin-bottom: 40px;
-            line-height: 1.7;
-        }
-
-        .hero-actions {
-            display: flex;
-            gap: 16px;
-            flex-wrap: wrap;
-        }
-
-        .hero-visual {
-            position: relative;
-        }
-
-        .hero-image-frame {
-            position: relative;
-            border-radius: var(--radius-xl);
-            overflow: hidden;
-            border: 1px solid var(--border-color);
-            background: var(--bg-surface);
-            aspect-ratio: 4/5;
-            max-width: 400px;
-            margin: 0 auto;
-        }
-
-        .hero-image-frame img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .hero-metrics {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 16px;
-            margin-top: 24px;
-            max-width: 400px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        .metric-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius-md);
-            padding: 20px;
-            text-align: center;
-            transition: all var(--transition-base);
-        }
-
-        .metric-card:hover {
-            border-color: var(--border-hover);
-            transform: translateY(-2px);
-        }
-
-        .metric-value {
-            font-family: var(--font-display);
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--text-primary);
-            margin-bottom: 4px;
-        }
-
-        .metric-label {
-            font-size: 0.8rem;
-            color: var(--text-secondary);
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-        }
-
-        /* ============================================
-           ABOUT (BENTO GRID)
-           ============================================ */
-        .bento-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            grid-auto-rows: minmax(200px, auto);
-            gap: 24px;
-        }
-
-        .bento-item {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius-lg);
-            padding: 32px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            transition: all var(--transition-base);
-        }
-
-        .bento-item:hover {
-            border-color: var(--border-hover);
-        }
-
-        .bento-large {
-            grid-column: span 2;
-            grid-row: span 2;
-        }
-
-        .bento-wide {
-            grid-column: span 2;
-        }
-
-        .bento-icon {
-            width: 48px;
-            height: 48px;
-            background: rgba(59, 130, 246, 0.1);
-            border-radius: var(--radius-md);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--accent);
-            font-size: 1.25rem;
-            margin-bottom: 20px;
-        }
-
-        .bento-title {
-            font-size: 1.25rem;
-            margin-bottom: 12px;
-        }
-
-        .bento-text {
-            color: var(--text-secondary);
-            font-size: 0.95rem;
-            line-height: 1.6;
-        }
-
-        .expertise-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-top: 16px;
-        }
-
-        /* ============================================
-           EXPERIENCE
-           ============================================ */
-        .experience-list {
-            display: flex;
-            flex-direction: column;
-            gap: 24px;
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
-        .exp-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius-lg);
-            padding: 32px;
-            position: relative;
-            overflow: hidden;
-            transition: all var(--transition-base);
-        }
-
-        .exp-card::before {
-            content: '';
-            position: absolute;
-            left: 0;
-            top: 0;
-            bottom: 0;
-            width: 3px;
-            background: var(--accent);
-            opacity: 0;
-            transition: opacity var(--transition-base);
-        }
-
-        .exp-card:hover {
-            border-color: var(--border-hover);
-            transform: translateX(4px);
-        }
-
-        .exp-card:hover::before {
-            opacity: 1;
-        }
-
-        .exp-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            margin-bottom: 16px;
-            flex-wrap: wrap;
-            gap: 16px;
-        }
-
-        .exp-role {
-            font-size: 1.25rem;
-            font-weight: 600;
-            margin-bottom: 4px;
-        }
-
-        .exp-company {
-            color: var(--accent);
-            font-weight: 500;
-        }
-
-        .exp-period {
-            font-size: 0.875rem;
-            color: var(--text-secondary);
-            background: var(--bg-surface);
-            padding: 6px 12px;
-            border-radius: var(--radius-sm);
-            border: 1px solid var(--border-color);
-        }
-
-        .exp-summary {
-            color: var(--text-secondary);
-            margin-bottom: 20px;
-            line-height: 1.6;
-        }
-
-        .exp-details {
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
-            opacity: 0;
-        }
-
-        .exp-card.active .exp-details {
-            max-height: 500px;
-            opacity: 1;
-            margin-top: 20px;
-            padding-top: 20px;
-            border-top: 1px solid var(--border-color);
-        }
-
-        .exp-bullets {
-            list-style: none;
-            margin-bottom: 20px;
-        }
-
-        .exp-bullets li {
-            position: relative;
-            padding-left: 20px;
-            margin-bottom: 12px;
-            color: var(--text-secondary);
-            font-size: 0.95rem;
-        }
-
-        .exp-bullets li::before {
-            content: '→';
-            position: absolute;
-            left: 0;
-            color: var(--accent);
-        }
-
-        .exp-toggle {
-            background: none;
-            border: none;
-            color: var(--accent);
-            font-family: var(--font-display);
-            font-weight: 500;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 0.9rem;
-            transition: gap var(--transition-base);
-        }
-
-        .exp-toggle:hover {
-            gap: 12px;
-        }
-
-        .exp-toggle i {
-            transition: transform var(--transition-base);
-        }
-
-        .exp-card.active .exp-toggle i {
-            transform: rotate(180deg);
-        }
-
-        /* ============================================
-           PROJECTS
-           ============================================ */
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 32px;
-        }
-
-        .project-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius-lg);
-            overflow: hidden;
-            transition: all var(--transition-base);
-            display: flex;
-            flex-direction: column;
-        }
-
-        .project-card.featured {
-            grid-column: span 2;
-        }
-
-        .project-card:hover {
-            border-color: var(--border-hover);
-            transform: translateY(-4px);
-        }
-
-        .project-image {
-            height: 280px;
-            overflow: hidden;
-            position: relative;
-        }
-
-        .project-card.featured .project-image {
-            height: 360px;
-        }
-
-        .project-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .project-card:hover .project-image img {
-            transform: scale(1.05);
-        }
-
-        .project-category {
-            position: absolute;
-            top: 16px;
-            left: 16px;
-            background: rgba(9, 9, 11, 0.8);
-            backdrop-filter: blur(8px);
-            padding: 6px 12px;
-            border-radius: 99px;
-            font-size: 0.75rem;
-            font-weight: 600;
-            color: var(--text-primary);
-            border: 1px solid var(--border-color);
-        }
-
-        .project-content {
-            padding: 32px;
-            flex-grow: 1;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .project-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            margin-bottom: 16px;
-            gap: 16px;
-        }
-
-        .project-title {
-            font-size: 1.5rem;
-            margin-bottom: 8px;
-        }
-
-        .project-accuracy {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-family: var(--font-display);
-            font-weight: 700;
-            color: var(--success);
-            font-size: 1.1rem;
-            flex-shrink: 0;
-        }
-
-        .project-problem, .project-solution {
-            font-size: 0.95rem;
-            color: var(--text-secondary);
-            margin-bottom: 12px;
-            line-height: 1.6;
-        }
-
-        .project-problem strong, .project-solution strong {
-            color: var(--text-primary);
-        }
-
-        .project-tech {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin: 20px 0;
-        }
-
-        .tech-tag {
-            font-size: 0.8rem;
-            color: var(--text-secondary);
-            background: var(--bg-surface);
-            padding: 4px 10px;
-            border-radius: 4px;
-            border: 1px solid var(--border-color);
-        }
-
-        .project-actions {
-            display: flex;
-            gap: 12px;
-            margin-top: auto;
-        }
-
-        /* ============================================
-           DAS MEDHUB
-           ============================================ */
-        .das-section {
-            background: var(--bg-surface);
-            border-top: 1px solid var(--border-color);
-            border-bottom: 1px solid var(--border-color);
-        }
-
-        .das-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 64px;
-            align-items: center;
-        }
-
-        .das-content {
-            order: 1;
-        }
-
-        .das-visual {
-            order: 2;
-            position: relative;
-        }
-
-        .das-image-frame {
-            border-radius: var(--radius-xl);
-            overflow: hidden;
-            border: 1px solid var(--border-color);
-            background: var(--bg-card);
-            box-shadow: 0 40px 80px -20px rgba(0, 0, 0, 0.5);
-        }
-
-        .das-image-frame img {
-            width: 100%;
-            height: auto;
-            display: block;
-        }
-
-        .das-stats {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 24px;
-            margin-top: 40px;
-            padding-top: 40px;
-            border-top: 1px solid var(--border-color);
-        }
-
-        .das-stat-value {
-            font-family: var(--font-display);
-            font-size: 2rem;
-            font-weight: 700;
-            color: var(--text-primary);
-            margin-bottom: 4px;
-        }
-
-        .das-stat-label {
-            font-size: 0.875rem;
-            color: var(--text-secondary);
-        }
-
-        .das-features {
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-            margin: 32px 0 40px;
-        }
-
-        .das-feature {
-            display: flex;
-            gap: 16px;
-            align-items: flex-start;
-        }
-
-        .das-feature-icon {
-            width: 40px;
-            height: 40px;
-            background: rgba(59, 130, 246, 0.1);
-            border-radius: var(--radius-md);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--accent);
-            flex-shrink: 0;
-        }
-
-        .das-feature h4 {
-            font-size: 1.1rem;
-            margin-bottom: 4px;
-        }
-
-        .das-feature p {
-            font-size: 0.95rem;
-            color: var(--text-secondary);
-            line-height: 1.5;
-        }
-
-        /* ============================================
-           PUBLICATIONS
-           ============================================ */
-        .pub-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius-lg);
-            padding: 32px;
-            margin-bottom: 24px;
-            transition: all var(--transition-base);
-        }
-
-        .pub-card:hover {
-            border-color: var(--border-hover);
-        }
-
-        .pub-badge {
-            display: inline-block;
-            padding: 6px 12px;
-            background: rgba(59, 130, 246, 0.1);
-            color: var(--accent);
-            border-radius: 99px;
-            font-size: 0.8rem;
-            font-weight: 600;
-            margin-bottom: 16px;
-        }
-
-        .pub-title {
-            font-size: 1.35rem;
-            margin-bottom: 12px;
-            line-height: 1.3;
-        }
-
-        .pub-authors {
-            color: var(--text-secondary);
-            font-size: 0.95rem;
-            margin-bottom: 20px;
-        }
-
-        .pub-authors strong {
-            color: var(--text-primary);
-        }
-
-        .pub-abstract {
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.4s ease, opacity 0.3s ease;
-            opacity: 0;
-        }
-
-        .pub-card.active .pub-abstract {
-            max-height: 1000px;
-            opacity: 1;
-            margin-top: 20px;
-            padding-top: 20px;
-            border-top: 1px solid var(--border-color);
-        }
-
-        .pub-abstract p {
-            color: var(--text-secondary);
-            font-size: 0.95rem;
-            line-height: 1.7;
-            margin-bottom: 12px;
-        }
-
-        .pub-footer {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-top: 24px;
-            flex-wrap: wrap;
-            gap: 16px;
-        }
-
-        .pub-doi {
-            font-size: 0.875rem;
-            color: var(--text-secondary);
-            font-family: monospace;
-        }
-
-        .pub-actions {
-            display: flex;
-            gap: 12px;
-        }
-
-        /* ============================================
-           CONTACT
-           ============================================ */
-        .contact-grid {
-            display: grid;
-            grid-template-columns: 1fr 1.5fr;
-            gap: 64px;
-        }
-
-        .contact-info-item {
-            display: flex;
-            align-items: center;
-            gap: 16px;
-            padding: 24px;
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius-md);
-            margin-bottom: 16px;
-            transition: all var(--transition-base);
-        }
-
-        .contact-info-item:hover {
-            border-color: var(--border-hover);
-            transform: translateX(4px);
-        }
-
-        .contact-icon {
-            width: 48px;
-            height: 48px;
-            background: rgba(59, 130, 246, 0.1);
-            border-radius: var(--radius-md);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--accent);
-            font-size: 1.25rem;
-            flex-shrink: 0;
-        }
-
-        .contact-label {
-            font-size: 0.875rem;
-            color: var(--text-secondary);
-            margin-bottom: 4px;
-        }
-
-        .contact-value {
-            font-weight: 500;
-            color: var(--text-primary);
-        }
-
-        .contact-form {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius-lg);
-            padding: 40px;
-        }
-
-        .form-group {
-            margin-bottom: 24px;
-        }
-
-        .form-label {
-            display: block;
-            font-size: 0.9rem;
-            font-weight: 500;
-            margin-bottom: 8px;
-            color: var(--text-primary);
-        }
-
-        .form-input, .form-textarea {
-            width: 100%;
-            padding: 14px 16px;
-            background: var(--bg-surface);
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius-md);
-            color: var(--text-primary);
-            font-family: var(--font-body);
-            font-size: 0.95rem;
-            transition: all var(--transition-base);
-        }
-
-        .form-input:focus, .form-textarea:focus {
-            outline: none;
-            border-color: var(--accent);
-            box-shadow: 0 0 0 3px var(--accent-glow);
-        }
-
-        .form-textarea {
-            min-height: 140px;
-            resize: vertical;
-        }
-
-        /* ============================================
-           FOOTER
-           ============================================ */
-        .footer {
-            background: var(--bg-surface);
-            border-top: 1px solid var(--border-color);
-            padding: 64px 0 32px;
-        }
-
-        .footer-grid {
-            display: grid;
-            grid-template-columns: 2fr 1fr 1fr 1fr;
-            gap: 48px;
-            margin-bottom: 64px;
-        }
-
-        .footer-brand {
-            max-width: 300px;
-        }
-
-        .footer-description {
-            color: var(--text-secondary);
-            font-size: 0.95rem;
-            line-height: 1.6;
-            margin: 20px 0;
-        }
-
-        .footer-social {
-            display: flex;
-            gap: 12px;
-        }
-
-        .social-link {
-            width: 40px;
-            height: 40px;
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius-md);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--text-secondary);
-            text-decoration: none;
-            transition: all var(--transition-base);
-        }
-
-        .social-link:hover {
-            border-color: var(--accent);
-            color: var(--accent);
-            transform: translateY(-2px);
-        }
-
-        .footer-title {
-            font-size: 0.9rem;
-            font-weight: 600;
-            margin-bottom: 20px;
-            color: var(--text-primary);
-        }
-
-        .footer-links {
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .footer-link {
-            color: var(--text-secondary);
-            text-decoration: none;
-            font-size: 0.9rem;
-            transition: color var(--transition-base);
-        }
-
-        .footer-link:hover {
-            color: var(--accent);
-        }
-
-        .footer-bottom {
-            padding-top: 32px;
-            border-top: 1px solid var(--border-color);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 16px;
-        }
-
-        .footer-copyright {
-            font-size: 0.875rem;
-            color: var(--text-secondary);
-        }
-
-        /* ============================================
-           ANIMATIONS & MICROINTERACTIONS
-           ============================================ */
-        .fade-in-up {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1), transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .fade-in-up.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* Custom Cursor */
-        @media (hover: hover) and (pointer: fine) {
-            .cursor-dot {
-                width: 8px;
-                height: 8px;
-                background: var(--accent);
-                border-radius: 50%;
-                position: fixed;
-                pointer-events: none;
-                z-index: 9999;
-                transform: translate(-50%, -50%);
-                transition: width 0.2s, height 0.2s;
-            }
-            .cursor-outline {
-                width: 32px;
-                height: 32px;
-                border: 1px solid rgba(59, 130, 246, 0.5);
-                border-radius: 50%;
-                position: fixed;
-                pointer-events: none;
-                z-index: 9998;
-                transform: translate(-50%, -50%);
-                transition: width 0.3s, height 0.3s, border-color 0.3s, background 0.3s;
-            }
-            .cursor-outline.hovered {
-                width: 48px;
-                height: 48px;
-                background: rgba(59, 130, 246, 0.1);
-                border-color: transparent;
-            }
-        }
-
-        /* ============================================
-           RESPONSIVE
-           ============================================ */
-        @media (max-width: 1024px) {
-            .hero-grid {
-                grid-template-columns: 1fr;
-                text-align: center;
-            }
-            .hero-description {
-                margin-left: auto;
-                margin-right: auto;
-            }
-            .hero-actions {
-                justify-content: center;
-            }
-            .hero-visual {
-                order: -1;
-                max-width: 350px;
-                margin: 0 auto 40px;
-            }
-            .bento-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-            .bento-large, .bento-wide {
-                grid-column: span 2;
-            }
-            .projects-grid {
-                grid-template-columns: 1fr;
-            }
-            .project-card.featured {
-                grid-column: span 1;
-            }
-            .das-grid {
-                grid-template-columns: 1fr;
-                gap: 48px;
-            }
-            .das-content { order: 2; }
-            .das-visual { order: 1; }
-            .contact-grid {
-                grid-template-columns: 1fr;
-            }
-            .footer-grid {
-                grid-template-columns: 1fr 1fr;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .header {
-                width: 100%;
-                top: 0;
-                border-radius: 0;
-                border-left: none;
-                border-right: none;
-                border-top: none;
-            }
-            .nav-links {
-                position: fixed;
-                top: 73px;
-                left: 0;
-                width: 100%;
-                background: var(--bg-surface);
-                flex-direction: column;
-                padding: 32px 24px;
-                border-bottom: 1px solid var(--border-color);
-                transform: translateY(-150%);
-                transition: transform var(--transition-base);
-                gap: 24px;
-            }
-            .nav-links.active {
-                transform: translateY(0);
-            }
-            .mobile-menu-btn {
-                display: block;
-            }
-            .bento-grid {
-                grid-template-columns: 1fr;
-            }
-            .bento-large, .bento-wide {
-                grid-column: span 1;
-            }
-            .exp-header {
-                flex-direction: column;
-            }
-            .footer-grid {
-                grid-template-columns: 1fr;
-                text-align: center;
-            }
-            .footer-brand {
-                max-width: 100%;
-            }
-            .footer-social {
-                justify-content: center;
-            }
-            .footer-bottom {
-                flex-direction: column;
-                text-align: center;
-            }
-            .pub-footer {
-                flex-direction: column;
-                align-items: flex-start;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .display-xl {
-                font-size: 2.5rem;
-            }
-            .hero-metrics {
-                grid-template-columns: 1fr;
-            }
-            .das-stats {
-                grid-template-columns: 1fr;
-                text-align: center;
-            }
-            .contact-form {
-                padding: 24px;
-            }
-        }
-    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <div class="scroll-progress" aria-hidden="true"><div class="scroll-progress-bar"></div></div>
+    <div class="cursor" aria-hidden="true"></div>
+    <div class="cursor-follower" aria-hidden="true"></div>
 
-    <!-- Scroll Progress -->
-    <div class="scroll-progress" id="scrollProgress"></div>
-
-    <!-- Custom Cursor -->
-    <div class="cursor-dot" id="cursorDot"></div>
-    <div class="cursor-outline" id="cursorOutline"></div>
-
-    <!-- Header -->
     <header class="header" id="header">
-        <div class="header-inner">
+        <div class="header-container">
             <a href="#hero" class="logo" aria-label="Divine Sebukpor Home">
-                <i class="fas fa-cube text-accent"></i>
-                Divine Sebukpor
+                <span class="logo-mark">DS</span>
+                <span class="logo-text">Divine Sebukpor</span>
             </a>
-            
-            <nav>
-                <ul class="nav-links" id="navLinks">
-                    <li><a href="#about" class="nav-link">About</a></li>
-                    <li><a href="#experience" class="nav-link">Experience</a></li>
-                    <li><a href="#projects" class="nav-link">Projects</a></li>
-                    <li><a href="#publications" class="nav-link">Research</a></li>
-                    <li><a href="#das" class="nav-link">DAS MedHub</a></li>
-                    <li><a href="#contact" class="nav-link">Contact</a></li>
+            <nav class="nav" aria-label="Main navigation">
+                <ul class="nav-list">
+                    <li><a href="#about" class="nav-link" data-section="about">About</a></li>
+                    <li><a href="#experience" class="nav-link" data-section="experience">Experience</a></li>
+                    <li><a href="#projects" class="nav-link" data-section="projects">Projects</a></li>
+                    <li><a href="#research" class="nav-link" data-section="research">Research</a></li>
+                    <li><a href="#awards" class="nav-link" data-section="awards">Awards</a></li>
+                    <li><a href="#publications" class="nav-link" data-section="publications">Publications</a></li>
+                    <li><a href="#das" class="nav-link" data-section="das">DAS MedHub</a></li>
+                    <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
                 </ul>
             </nav>
-
-            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
-                <i class="fas fa-bars"></i>
-            </button>
+            <div class="header-actions">
+                <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">
+                    <span class="menu-line"></span>
+                    <span class="menu-line"></span>
+                </button>
+            </div>
         </div>
     </header>
 
+    <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+        <nav aria-label="Mobile navigation">
+            <ul class="mobile-nav-list">
+                <li><a href="#about" class="mobile-nav-link">About</a></li>
+                <li><a href="#experience" class="mobile-nav-link">Experience</a></li>
+                <li><a href="#projects" class="mobile-nav-link">Projects</a></li>
+                <li><a href="#research" class="mobile-nav-link">Research</a></li>
+                <li><a href="#awards" class="mobile-nav-link">Awards</a></li>
+                <li><a href="#publications" class="mobile-nav-link">Publications</a></li>
+                <li><a href="#das" class="mobile-nav-link">DAS MedHub</a></li>
+                <li><a href="#contact" class="mobile-nav-link">Contact</a></li>
+            </ul>
+        </nav>
+    </div>
+
     <main>
-        <!-- Hero Section -->
         <section class="hero" id="hero">
-            <div class="container">
+            <div class="hero-bg" aria-hidden="true">
+                <div class="hero-gradient"></div>
+                <div class="hero-noise"></div>
+            </div>
+            <div class="hero-container">
                 <div class="hero-grid">
-                    <div class="hero-content fade-in-up">
-                        <p class="hero-greeting">Hello, I'm Divine Sebukpor</p>
-                        <h1 class="display-xl hero-title">
-                            AI Researcher &<br>
-                            <span class="text-gradient">Healthcare Innovator</span>
+                    <div class="hero-content">
+                        <div class="hero-eyebrow">
+                            <span class="eyebrow-dot" aria-hidden="true"></span>
+                            <span>Available for collaborations</span>
+                        </div>
+                        <h1 class="hero-title">
+                            <span class="hero-greeting">Hello, I'm</span>
+                            <span class="hero-name">Divine Sebukpor</span>
                         </h1>
-                        <p class="hero-description">
-                            Transforming global healthcare through AI-powered diagnostics and ethical innovation. Building accessible, accurate, and affordable solutions for underserved communities.
-                        </p>
+                        <p class="hero-headline">AI Founder & Healthcare Innovator</p>
+                        <p class="hero-mission">Transforming global healthcare through AI-powered diagnostics and ethical innovation. Building accessible, accurate, and affordable solutions for underserved communities.</p>
                         <div class="hero-actions">
-                            <a href="#projects" class="btn btn-primary">
-                                View Projects <i class="fas fa-arrow-right"></i>
-                            </a>
-                            <a href="#contact" class="btn btn-secondary">
-                                Get in Touch
-                            </a>
+                            <a href="#contact" class="btn btn-primary magnetic-btn"><span>Get in Touch</span><i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                            <a href="#projects" class="btn btn-secondary magnetic-btn"><span>View Projects</span></a>
                         </div>
                     </div>
-
-                    <div class="hero-visual fade-in-up">
-                        <div class="hero-image-frame">
-                            <img src="images/Divine1-removebg-preview (1).png" alt="Divine Sebukpor Portrait" loading="lazy">
+                    <div class="hero-visual">
+                        <div class="portrait-frame">
+                            <div class="portrait-border" aria-hidden="true"></div>
+                            <div class="portrait-image-wrapper">
+                                <img src="images/Divine1-removebg-preview (1).png" alt="Divine Sebukpor portrait" class="portrait-image" loading="eager">
+                            </div>
+                            <div class="portrait-glow" aria-hidden="true"></div>
                         </div>
                         <div class="hero-metrics">
-                            <div class="metric-card">
-                                <div class="metric-value">20+</div>
-                                <div class="metric-label">AI Models</div>
-                            </div>
-                            <div class="metric-card">
-                                <div class="metric-value">99%</div>
-                                <div class="metric-label">Peak Accuracy</div>
-                            </div>
-                            <div class="metric-card">
-                                <div class="metric-value">Global</div>
-                                <div class="metric-label">Health Focus</div>
-                            </div>
-                            <div class="metric-card">
-                                <div class="metric-value">CEO</div>
-                                <div class="metric-label">Founder</div>
-                            </div>
+                            <div class="metric-card"><span class="metric-value" data-count="20">0</span><span class="metric-suffix">+</span><span class="metric-label">AI Models</span></div>
+                            <div class="metric-card"><span class="metric-value" data-count="99">0</span><span class="metric-suffix">%</span><span class="metric-label">Accuracy</span></div>
+                            <div class="metric-card"><span class="metric-value" data-count="5">0</span><span class="metric-suffix">+</span><span class="metric-label">Countries</span></div>
+                            <div class="metric-card"><span class="metric-value" data-count="1">0</span><span class="metric-suffix">st</span><span class="metric-label">Browser Framework</span></div>
                         </div>
                     </div>
                 </div>
             </div>
+            <div class="hero-scroll" aria-hidden="true">
+                <div class="scroll-line"></div>
+                <span class="scroll-text">Scroll</span>
+            </div>
         </section>
 
-        <!-- About Section (Bento Grid) -->
-        <section class="section" id="about">
-            <div class="container">
-                <div class="section-header fade-in-up">
-                    <span class="section-label">About Me</span>
-                    <h2 class="display-lg">Bridging AI Innovation<br>with Global Healthcare</h2>
-                </div>
-
+        <section class="section about" id="about">
+            <div class="section-container">
+                <header class="section-header">
+                    <span class="section-eyebrow">About Me</span>
+                    <h2 class="section-title">Bridging AI Innovation<br>with Global Healthcare</h2>
+                    <p class="section-lead">AI researcher, ambassador, and youth healthtech entrepreneur passionate about leveraging data, evidence, and inclusive evaluation to advance global healthcare equity.</p>
+                </header>
                 <div class="bento-grid">
-                    <div class="bento-item bento-large fade-in-up">
-                        <div>
-                            <div class="bento-icon"><i class="fas fa-bullseye"></i></div>
-                            <h3 class="bento-title">Mission & Vision</h3>
-                            <p class="bento-text">
-                                To democratize medical diagnostics by developing cutting-edge, privacy-preserving AI solutions. I envision a future where high-accuracy healthcare is accessible to everyone, regardless of geographic or economic barriers, particularly across Africa and underserved regions.
-                            </p>
+                    <article class="bento-card bento-large">
+                        <div class="bento-icon" aria-hidden="true"><i class="fas fa-bullseye"></i></div>
+                        <h3 class="bento-title">Mission</h3>
+                        <p class="bento-text">To democratize medical diagnostics through AI, ensuring that every community—regardless of geography or resources—has access to accurate, affordable healthcare solutions.</p>
+                    </article>
+                    <article class="bento-card">
+                        <div class="bento-icon" aria-hidden="true"><i class="fas fa-eye"></i></div>
+                        <h3 class="bento-title">Vision</h3>
+                        <p class="bento-text">A world where AI eliminates healthcare disparities and early disease detection is universal.</p>
+                    </article>
+                    <article class="bento-card">
+                        <div class="bento-icon" aria-hidden="true"><i class="fas fa-heart-pulse"></i></div>
+                        <h3 class="bento-title">Impact</h3>
+                        <p class="bento-text">Browser-based diagnostics reaching underserved communities across Africa and beyond.</p>
+                    </article>
+                    <article class="bento-card bento-wide">
+                        <h3 class="bento-title">Core Values</h3>
+                        <div class="values-grid">
+                            <div class="value-item"><span class="value-marker" aria-hidden="true"></span><span class="value-text">Ethical AI by design</span></div>
+                            <div class="value-item"><span class="value-marker" aria-hidden="true"></span><span class="value-text">Privacy-first architecture</span></div>
+                            <div class="value-item"><span class="value-marker" aria-hidden="true"></span><span class="value-text">Accessibility for all</span></div>
+                            <div class="value-item"><span class="value-marker" aria-hidden="true"></span><span class="value-text">Evidence-based innovation</span></div>
                         </div>
-                    </div>
-
-                    <div class="bento-item bento-wide fade-in-up">
-                        <div>
-                            <div class="bento-icon"><i class="fas fa-code"></i></div>
-                            <h3 class="bento-title">Core Expertise</h3>
-                            <div class="expertise-tags">
-                                <span class="tag">AI Diagnostics</span>
-                                <span class="tag">Deep Learning</span>
-                                <span class="tag">Ethical AI</span>
-                                <span class="tag">TensorFlow & PyTorch</span>
-                                <span class="tag">Bias Mitigation</span>
-                                <span class="tag">Global Health Equity</span>
-                            </div>
+                    </article>
+                    <article class="bento-card bento-full">
+                        <h3 class="bento-title">Key Expertise</h3>
+                        <div class="expertise-grid">
+                            <div class="expertise-item"><div class="expertise-icon" aria-hidden="true"><i class="fas fa-brain"></i></div><h4>AI Diagnostics</h4><p>Deep learning models for medical imaging and predictive analytics</p></div>
+                            <div class="expertise-item"><div class="expertise-icon" aria-hidden="true"><i class="fas fa-shield-halved"></i></div><h4>Ethical AI</h4><p>Bias mitigation and fairness frameworks for healthcare ML</p></div>
+                            <div class="expertise-item"><div class="expertise-icon" aria-hidden="true"><i class="fas fa-code"></i></div><h4>Machine Learning</h4><p>TensorFlow, PyTorch, and browser-based inference with TensorFlow.js</p></div>
+                            <div class="expertise-item"><div class="expertise-icon" aria-hidden="true"><i class="fas fa-globe"></i></div><h4>Global Health</h4><p>Health equity focus with resource-limited setting optimization</p></div>
+                            <div class="expertise-item"><div class="expertise-icon" aria-hidden="true"><i class="fas fa-microscope"></i></div><h4>Research</h4><p>Peer-reviewed publications in AI diagnostics and precision medicine</p></div>
+                            <div class="expertise-item"><div class="expertise-icon" aria-hidden="true"><i class="fas fa-rocket"></i></div><h4>Entrepreneurship</h4><p>Building and scaling healthtech ventures from concept to deployment</p></div>
                         </div>
-                    </div>
-
-                    <div class="bento-item fade-in-up">
-                        <div>
-                            <div class="bento-icon"><i class="fas fa-chart-line"></i></div>
-                            <h3 class="bento-title">Impact</h3>
-                            <p class="bento-text">Published peer-reviewed research and deployed production-ready models serving real-world clinical workflows.</p>
-                        </div>
-                    </div>
-
-                    <div class="bento-item fade-in-up">
-                        <div>
-                            <div class="bento-icon"><i class="fas fa-shield-halved"></i></div>
-                            <h3 class="bento-title">Core Values</h3>
-                            <p class="bento-text">Privacy-first design, algorithmic fairness, and human-centered technology.</p>
-                        </div>
-                    </div>
+                    </article>
                 </div>
             </div>
         </section>
 
-        <!-- Experience Section -->
-        <section class="section" id="experience" style="background: var(--bg-surface);">
-            <div class="container">
-                <div class="section-header text-center fade-in-up">
-                    <span class="section-label" style="justify-content: center;">Career Path</span>
-                    <h2 class="display-lg">Professional Experience</h2>
-                </div>
-
+        <section class="section experience" id="experience">
+            <div class="section-container">
+                <header class="section-header">
+                    <span class="section-eyebrow">Career Path</span>
+                    <h2 class="section-title">Professional Experience</h2>
+                    <p class="section-lead">A journey through roles shaping the future of healthcare AI</p>
+                </header>
                 <div class="experience-list">
-                    <div class="exp-card fade-in-up">
+                    <article class="exp-card" data-exp="founder">
                         <div class="exp-header">
-                            <div>
-                                <h3 class="exp-role">Founder (CEO) & AI Researcher</h3>
-                                <div class="exp-company">DAS MedHub</div>
-                            </div>
-                            <span class="exp-period">Present</span>
+                            <div class="exp-meta"><span class="exp-period">Present</span><span class="exp-badge">Current</span></div>
+                            <h3 class="exp-role">Founder (CEO) & AI Researcher</h3>
+                            <p class="exp-company">DAS medhub</p>
                         </div>
                         <p class="exp-summary">Leading a healthtech startup focused on developing AI-powered diagnostic solutions for global healthcare challenges.</p>
-                        <button class="exp-toggle" onclick="toggleExp(this)" aria-expanded="false">
-                            View Details <i class="fas fa-chevron-down"></i>
-                        </button>
-                        <div class="exp-details">
-                            <ul class="exp-bullets">
+                        <div class="exp-details" hidden>
+                            <ul class="exp-achievements">
                                 <li>Designed and deployed AI-powered diagnostic models for diabetes, pneumonia, malaria, and multi-cancer detection</li>
                                 <li>Integrated Large Language Models (LLMs) for patient symptom assessment</li>
                                 <li>Built partnerships to drive AI adoption in African healthcare systems</li>
                                 <li>Secured funding and grants for research and development initiatives</li>
                             </ul>
-                            <div class="expertise-tags">
-                                <span class="tech-tag">Leadership</span>
-                                <span class="tech-tag">Product Strategy</span>
-                                <span class="tech-tag">Deep Learning</span>
+                            <div class="exp-tech">
+                                <span class="tech-tag">TensorFlow.js</span><span class="tech-tag">Python</span><span class="tech-tag">React</span><span class="tech-tag">LLMs</span><span class="tech-tag">Deep Learning</span>
                             </div>
                         </div>
-                    </div>
-
-                    <div class="exp-card fade-in-up">
+                        <button class="exp-toggle" aria-expanded="false"><span class="toggle-text">View details</span><i class="fas fa-chevron-down" aria-hidden="true"></i></button>
+                    </article>
+                    <article class="exp-card" data-exp="ambassador">
                         <div class="exp-header">
-                            <div>
-                                <h3 class="exp-role">Ambassador</h3>
-                                <div class="exp-company">Extern</div>
-                            </div>
-                            <span class="exp-period">Present</span>
+                            <div class="exp-meta"><span class="exp-period">Present</span><span class="exp-badge">Current</span></div>
+                            <h3 class="exp-role">Ambassador</h3>
+                            <p class="exp-company">Extern</p>
                         </div>
                         <p class="exp-summary">Representing Extern as a youth ambassador, engaging peers globally on ethical AI, innovation, and social impact.</p>
-                        <button class="exp-toggle" onclick="toggleExp(this)" aria-expanded="false">
-                            View Details <i class="fas fa-chevron-down"></i>
-                        </button>
-                        <div class="exp-details">
-                            <ul class="exp-bullets">
+                        <div class="exp-details" hidden>
+                            <ul class="exp-achievements">
                                 <li>Engage peers globally on ethical AI, innovation, and social impact</li>
                                 <li>Support initiatives to elevate youth perspectives in research</li>
                                 <li>Organize workshops on responsible AI development</li>
+                                <li>Collaborate with international organizations on ethical AI standards</li>
                             </ul>
-                        </div>
-                    </div>
-
-                    <div class="exp-card fade-in-up">
-                        <div class="exp-header">
-                            <div>
-                                <h3 class="exp-role">Research Analyst</h3>
-                                <div class="exp-company">NRG Group / Extern</div>
+                            <div class="exp-tech">
+                                <span class="tech-tag">Public Speaking</span><span class="tech-tag">Ethics</span><span class="tech-tag">Community</span>
                             </div>
-                            <span class="exp-period">Jun 2024 – Aug 2024</span>
+                        </div>
+                        <button class="exp-toggle" aria-expanded="false"><span class="toggle-text">View details</span><i class="fas fa-chevron-down" aria-hidden="true"></i></button>
+                    </article>
+                    <article class="exp-card" data-exp="research">
+                        <div class="exp-header">
+                            <div class="exp-meta"><span class="exp-period">Jun 2024 – Aug 2024</span></div>
+                            <h3 class="exp-role">Research Analyst</h3>
+                            <p class="exp-company">NRG Group / Extern</p>
                         </div>
                         <p class="exp-summary">Conducted AI bias analysis and risk assessments in healthcare and genomics to ensure equitable outcomes.</p>
-                        <button class="exp-toggle" onclick="toggleExp(this)" aria-expanded="false">
-                            View Details <i class="fas fa-chevron-down"></i>
-                        </button>
-                        <div class="exp-details">
-                            <ul class="exp-bullets">
+                        <div class="exp-details" hidden>
+                            <ul class="exp-achievements">
                                 <li>Conducted AI bias analysis in healthcare and genomics</li>
                                 <li>Contributed to ethical frameworks and mitigation strategies</li>
                                 <li>Developed auditing tools for identifying bias in ML models</li>
                             </ul>
-                        </div>
-                    </div>
-
-                    <div class="exp-card fade-in-up">
-                        <div class="exp-header">
-                            <div>
-                                <h3 class="exp-role">Project Manager</h3>
-                                <div class="exp-company">Andeda – Data Analysis & Consulting</div>
+                            <div class="exp-tech">
+                                <span class="tech-tag">AI Auditing</span><span class="tech-tag">Genomics</span><span class="tech-tag">Fairness Metrics</span>
                             </div>
-                            <span class="exp-period">Present</span>
+                        </div>
+                        <button class="exp-toggle" aria-expanded="false"><span class="toggle-text">View details</span><i class="fas fa-chevron-down" aria-hidden="true"></i></button>
+                    </article>
+                    <article class="exp-card" data-exp="pm">
+                        <div class="exp-header">
+                            <div class="exp-meta"><span class="exp-period">Present</span><span class="exp-badge">Current</span></div>
+                            <h3 class="exp-role">Project Manager</h3>
+                            <p class="exp-company">Andeda – Data Analysis & Consulting</p>
                         </div>
                         <p class="exp-summary">Leading data-driven projects, overseeing analytics and consulting initiatives that transform insights into actionable strategies.</p>
-                        <button class="exp-toggle" onclick="toggleExp(this)" aria-expanded="false">
-                            View Details <i class="fas fa-chevron-down"></i>
-                        </button>
-                        <div class="exp-details">
-                            <ul class="exp-bullets">
+                        <div class="exp-details" hidden>
+                            <ul class="exp-achievements">
                                 <li>Manage cross-functional teams to deliver projects on time</li>
+                                <li>Collaborate with clients to define requirements and objectives</li>
                                 <li>Oversee end-to-end project lifecycle from data to visualization</li>
                                 <li>Present findings to executives enabling data-driven decisions</li>
                             </ul>
+                            <div class="exp-tech">
+                                <span class="tech-tag">Data Analytics</span><span class="tech-tag">Consulting</span><span class="tech-tag">Leadership</span>
+                            </div>
                         </div>
-                    </div>
+                        <button class="exp-toggle" aria-expanded="false"><span class="toggle-text">View details</span><i class="fas fa-chevron-down" aria-hidden="true"></i></button>
+                    </article>
                 </div>
             </div>
         </section>
 
-        <!-- Projects Section -->
-        <section class="section" id="projects">
-            <div class="container">
-                <div class="section-header fade-in-up">
-                    <span class="section-label">Portfolio</span>
-                    <h2 class="display-lg">AI Projects</h2>
-                    <p class="text-secondary" style="max-width: 600px; margin-top: 16px;">Healthcare AI solutions with real-world impact, designed for scalability and high accuracy.</p>
+        <section class="section projects" id="projects">
+            <div class="section-container">
+                <header class="section-header">
+                    <span class="section-eyebrow">Portfolio</span>
+                    <h2 class="section-title">AI Projects</h2>
+                    <p class="section-lead">Healthcare AI solutions with real-world impact and high accuracy rates</p>
+                </header>
+                <div class="projects-filter" role="tablist" aria-label="Project categories">
+                    <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All</button>
+                    <button class="filter-btn" data-filter="diagnostics" role="tab" aria-selected="false">Diagnostics</button>
+                    <button class="filter-btn" data-filter="imaging" role="tab" aria-selected="false">Medical Imaging</button>
+                    <button class="filter-btn" data-filter="nlp" role="tab" aria-selected="false">NLP & Assistants</button>
                 </div>
-
-                <div class="projects-grid">
-                    <!-- Featured Project -->
-                    <div class="project-card featured fade-in-up">
-                        <div class="project-image">
-                            <img src="images/ldc.png" alt="Multi-Cancer Detection Interface" loading="lazy">
-                            <span class="project-category">Medical Imaging</span>
-                        </div>
-                        <div class="project-content">
-                            <div class="project-header">
-                                <h3 class="project-title">Multi-Cancer Detection Framework</h3>
-                                <div class="project-accuracy">
-                                    <i class="fas fa-check-circle"></i> 99.85%
+                <div class="projects-showcase">
+                    <article class="showcase-card" data-category="imaging">
+                        <div class="showcase-visual">
+                            <div class="showcase-image-wrapper">
+                                <img src="images/ldc.png" alt="Multi-Cancer Detection interface" class="showcase-image" loading="lazy">
+                            </div>
+                            <div class="showcase-overlay">
+                                <div class="showcase-actions">
+                                    <a href="https://platform.dasmedhub.com/" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Live Demo</a>
+                                    <a href="https://github.com/Sebukpor" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">GitHub</a>
                                 </div>
                             </div>
-                            <p class="project-problem"><strong>Problem:</strong> Widespread adoption of deep learning in cancer detection is limited by dependence on high-performance hardware and data-privacy risks.</p>
-                            <p class="project-solution"><strong>Solution:</strong> A browser-based, client-side inference framework using TensorFlow.js and depthwise separable convolutions, analyzing 130,000+ images across 26 cancer types.</p>
-                            <div class="project-tech">
-                                <span class="tech-tag">TensorFlow.js</span>
-                                <span class="tech-tag">Xception</span>
-                                <span class="tech-tag">Grad-CAM</span>
-                                <span class="tech-tag">Privacy-Preserving</span>
-                            </div>
-                            <div class="project-actions">
-                                <a href="https://platform.dasmedhub.com/" target="_blank" class="btn btn-primary btn-sm">Live Demo</a>
-                                <a href="#" class="btn btn-secondary btn-sm">Case Study</a>
-                            </div>
                         </div>
-                    </div>
-
-                    <!-- Project 2 -->
-                    <div class="project-card fade-in-up">
-                        <div class="project-image">
-                            <img src="images/R.jpeg" alt="Diabetes Prediction" loading="lazy">
-                            <span class="project-category">Diagnostics</span>
-                        </div>
-                        <div class="project-content">
-                            <div class="project-header">
-                                <h3 class="project-title">Diabetes Prediction</h3>
-                                <div class="project-accuracy">
-                                    <i class="fas fa-check-circle"></i> 96%
+                        <div class="showcase-content">
+                            <div class="showcase-meta">
+                                <span class="showcase-category">Medical Imaging</span>
+                                <div class="showcase-accuracy">
+                                    <svg class="accuracy-ring" viewBox="0 0 36 36" aria-hidden="true"><circle class="ring-bg" cx="18" cy="18" r="15"/><circle class="ring-progress" cx="18" cy="18" r="15" stroke-dasharray="94.2" stroke-dashoffset="0.14"/></svg>
+                                    <span>99.85%</span>
                                 </div>
                             </div>
-                            <p class="project-problem"><strong>Problem:</strong> Late detection of diabetes leads to severe complications in resource-limited settings.</p>
-                            <p class="project-solution"><strong>Solution:</strong> Advanced AI analyzing patient medical data to predict diabetes risk, enabling early intervention.</p>
-                            <div class="project-tech">
-                                <span class="tech-tag">Scikit-Learn</span>
-                                <span class="tech-tag">Python</span>
-                                <span class="tech-tag">Predictive Analytics</span>
+                            <h3 class="showcase-title">Multi-Cancer Detection</h3>
+                            <div class="showcase-problem"><strong>Problem:</strong> Early cancer detection requires expensive infrastructure and specialized pathologists, limiting access in underserved regions.</div>
+                            <div class="showcase-solution"><strong>Solution:</strong> Browser-based framework using depthwise separable convolutions to identify 26 cancer types from histopathological images with client-side inference.</div>
+                            <div class="showcase-metrics">
+                                <div class="s-metric"><span class="s-metric-value">130K+</span><span class="s-metric-label">Images Trained</span></div>
+                                <div class="s-metric"><span class="s-metric-value">26</span><span class="s-metric-label">Cancer Types</span></div>
+                                <div class="s-metric"><span class="s-metric-value">100%</span><span class="s-metric-label">Top-5 Accuracy</span></div>
                             </div>
-                            <div class="project-actions">
-                                <a href="https://models.dasmedhub.com/" target="_blank" class="btn btn-primary btn-sm">Live Demo</a>
+                            <div class="showcase-stack">
+                                <span class="stack-tag">TensorFlow.js</span><span class="stack-tag">Xception</span><span class="stack-tag">Grad-CAM</span><span class="stack-tag">Python</span>
                             </div>
                         </div>
-                    </div>
-
-                    <!-- Project 3 -->
-                    <div class="project-card fade-in-up">
-                        <div class="project-image">
-                            <img src="images/OIP (1).jpeg" alt="Chest Abnormality Detection" loading="lazy">
-                            <span class="project-category">Medical Imaging</span>
-                        </div>
-                        <div class="project-content">
-                            <div class="project-header">
-                                <h3 class="project-title">Chest Abnormality Detection</h3>
-                                <div class="project-accuracy">
-                                    <i class="fas fa-check-circle"></i> 96%
+                    </article>
+                    <article class="showcase-card" data-category="diagnostics">
+                        <div class="showcase-visual">
+                            <div class="showcase-image-wrapper">
+                                <img src="images/R.jpeg" alt="Diabetes Prediction dashboard" class="showcase-image" loading="lazy">
+                            </div>
+                            <div class="showcase-overlay">
+                                <div class="showcase-actions">
+                                    <a href="https://models.dasmedhub.com/" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Live Demo</a>
+                                    <a href="https://github.com/Sebukpor" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">GitHub</a>
                                 </div>
                             </div>
-                            <p class="project-problem"><strong>Problem:</strong> Radiologist shortages cause delays in diagnosing chest X-ray abnormalities.</p>
-                            <p class="project-solution"><strong>Solution:</strong> CNN analyzing chest X-rays to identify 14 different abnormalities with high precision.</p>
-                            <div class="project-tech">
-                                <span class="tech-tag">PyTorch</span>
-                                <span class="tech-tag">CNN</span>
-                                <span class="tech-tag">Computer Vision</span>
-                            </div>
-                            <div class="project-actions">
-                                <a href="https://platform.dasmedhub.com/" target="_blank" class="btn btn-primary btn-sm">Live Demo</a>
-                            </div>
                         </div>
-                    </div>
-
-                    <!-- Project 4 -->
-                    <div class="project-card fade-in-up">
-                        <div class="project-image">
-                            <img src="images/R (1).jpeg" alt="Malaria Detection" loading="lazy">
-                            <span class="project-category">Medical Imaging</span>
-                        </div>
-                        <div class="project-content">
-                            <div class="project-header">
-                                <h3 class="project-title">Malaria Detection</h3>
-                                <div class="project-accuracy">
-                                    <i class="fas fa-check-circle"></i> 97%
+                        <div class="showcase-content">
+                            <div class="showcase-meta">
+                                <span class="showcase-category">Diagnostics</span>
+                                <div class="showcase-accuracy">
+                                    <svg class="accuracy-ring" viewBox="0 0 36 36" aria-hidden="true"><circle class="ring-bg" cx="18" cy="18" r="15"/><circle class="ring-progress" cx="18" cy="18" r="15" stroke-dasharray="94.2" stroke-dashoffset="3.77"/></svg>
+                                    <span>96%</span>
                                 </div>
                             </div>
-                            <p class="project-problem"><strong>Problem:</strong> Rapid, accurate malaria diagnosis is critical in endemic regions.</p>
-                            <p class="project-solution"><strong>Solution:</strong> Deep learning model analyzing blood smear images to detect malaria parasites instantly.</p>
-                            <div class="project-tech">
-                                <span class="tech-tag">TensorFlow</span>
-                                <span class="tech-tag">Image Processing</span>
+                            <h3 class="showcase-title">Diabetes Prediction</h3>
+                            <div class="showcase-problem"><strong>Problem:</strong> Diabetes often goes undiagnosed until complications arise, particularly in communities with limited screening access.</div>
+                            <div class="showcase-solution"><strong>Solution:</strong> Advanced AI analyzing patient medical data to predict diabetes risk, enabling early intervention and prevention strategies.</div>
+                            <div class="showcase-metrics">
+                                <div class="s-metric"><span class="s-metric-value">96%</span><span class="s-metric-label">Accuracy</span></div>
+                                <div class="s-metric"><span class="s-metric-value">Real-time</span><span class="s-metric-label">Assessment</span></div>
                             </div>
-                            <div class="project-actions">
-                                <a href="https://models.dasmedhub.com/" target="_blank" class="btn btn-primary btn-sm">Live Demo</a>
+                            <div class="showcase-stack">
+                                <span class="stack-tag">Scikit-learn</span><span class="stack-tag">Pandas</span><span class="stack-tag">Flask</span>
                             </div>
                         </div>
-                    </div>
-
-                    <!-- Project 5 -->
-                    <div class="project-card fade-in-up">
-                        <div class="project-image">
-                            <img src="images/microbiome.jpg" alt="BioTrace Microbiome" loading="lazy">
-                            <span class="project-category">Diagnostics</span>
-                        </div>
-                        <div class="project-content">
-                            <div class="project-header">
-                                <h3 class="project-title">BioTrace</h3>
-                                <div class="project-accuracy">
-                                    <i class="fas fa-check-circle"></i> 99%
+                    </article>
+                    <article class="showcase-card" data-category="imaging">
+                        <div class="showcase-visual">
+                            <div class="showcase-image-wrapper">
+                                <img src="images/OIP (1).jpeg" alt="Chest X-ray analysis" class="showcase-image" loading="lazy">
+                            </div>
+                            <div class="showcase-overlay">
+                                <div class="showcase-actions">
+                                    <a href="https://platform.dasmedhub.com/" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Live Demo</a>
+                                    <a href="https://github.com/Sebukpor" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">GitHub</a>
                                 </div>
                             </div>
-                            <p class="project-problem"><strong>Problem:</strong> Identifying the body site origin of microbiome samples is complex and time-consuming.</p>
-                            <p class="project-solution"><strong>Solution:</strong> Neural network predicting body site origin with FastQ file upload support and manual feature entry.</p>
-                            <div class="project-tech">
-                                <span class="tech-tag">Neural Networks</span>
-                                <span class="tech-tag">Bioinformatics</span>
+                        </div>
+                        <div class="showcase-content">
+                            <div class="showcase-meta">
+                                <span class="showcase-category">Medical Imaging</span>
+                                <div class="showcase-accuracy">
+                                    <svg class="accuracy-ring" viewBox="0 0 36 36" aria-hidden="true"><circle class="ring-bg" cx="18" cy="18" r="15"/><circle class="ring-progress" cx="18" cy="18" r="15" stroke-dasharray="94.2" stroke-dashoffset="3.77"/></svg>
+                                    <span>96%</span>
+                                </div>
                             </div>
-                            <div class="project-actions">
-                                <a href="https://platform.dasmedhub.com/" target="_blank" class="btn btn-primary btn-sm">Live Demo</a>
+                            <h3 class="showcase-title">Chest Abnormality Detection</h3>
+                            <div class="showcase-problem"><strong>Problem:</strong> Radiologist shortages in developing nations lead to delayed diagnosis of critical chest conditions.</div>
+                            <div class="showcase-solution"><strong>Solution:</strong> CNN analyzing chest X-rays to identify 14 different abnormalities with high precision, reducing diagnostic time.</div>
+                            <div class="showcase-metrics">
+                                <div class="s-metric"><span class="s-metric-value">14</span><span class="s-metric-label">Abnormalities</span></div>
+                                <div class="s-metric"><span class="s-metric-value">&lt;2s</span><span class="s-metric-label">Inference</span></div>
+                            </div>
+                            <div class="showcase-stack">
+                                <span class="stack-tag">CNN</span><span class="stack-tag">TensorFlow</span><span class="stack-tag">DICOM</span>
                             </div>
                         </div>
-                    </div>
+                    </article>
+                    <article class="showcase-card" data-category="imaging">
+                        <div class="showcase-visual">
+                            <div class="showcase-image-wrapper">
+                                <img src="images/R (1).jpeg" alt="Malaria blood smear analysis" class="showcase-image" loading="lazy">
+                            </div>
+                            <div class="showcase-overlay">
+                                <div class="showcase-actions">
+                                    <a href="https://models.dasmedhub.com/" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Live Demo</a>
+                                    <a href="https://github.com/Sebukpor" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">GitHub</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="showcase-content">
+                            <div class="showcase-meta">
+                                <span class="showcase-category">Medical Imaging</span>
+                                <div class="showcase-accuracy">
+                                    <svg class="accuracy-ring" viewBox="0 0 36 36" aria-hidden="true"><circle class="ring-bg" cx="18" cy="18" r="15"/><circle class="ring-progress" cx="18" cy="18" r="15" stroke-dasharray="94.2" stroke-dashoffset="2.83"/></svg>
+                                    <span>97%</span>
+                                </div>
+                            </div>
+                            <h3 class="showcase-title">Malaria Detection</h3>
+                            <div class="showcase-problem"><strong>Problem:</strong> Malaria diagnosis in rural Africa depends on scarce microscopists, causing treatment delays.</div>
+                            <div class="showcase-solution"><strong>Solution:</strong> Deep learning model analyzing blood smear images to detect malaria parasites, providing rapid diagnosis in resource-limited settings.</div>
+                            <div class="showcase-metrics">
+                                <div class="s-metric"><span class="s-metric-value">97%</span><span class="s-metric-label">Accuracy</span></div>
+                                <div class="s-metric"><span class="s-metric-value">Rapid</span><span class="s-metric-label">Screening</span></div>
+                            </div>
+                            <div class="showcase-stack">
+                                <span class="stack-tag">CNN</span><span class="stack-tag">OpenCV</span><span class="stack-tag">Mobile-Optimized</span>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="showcase-card" data-category="diagnostics">
+                        <div class="showcase-visual">
+                            <div class="showcase-image-wrapper">
+                                <img src="images/microbiome.jpg" alt="BioTrace microbiome analysis" class="showcase-image" loading="lazy">
+                            </div>
+                            <div class="showcase-overlay">
+                                <div class="showcase-actions">
+                                    <a href="https://platform.dasmedhub.com/" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Live Demo</a>
+                                    <a href="https://github.com/Sebukpor" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">GitHub</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="showcase-content">
+                            <div class="showcase-meta">
+                                <span class="showcase-category">Diagnostics</span>
+                                <div class="showcase-accuracy">
+                                    <svg class="accuracy-ring" viewBox="0 0 36 36" aria-hidden="true"><circle class="ring-bg" cx="18" cy="18" r="15"/><circle class="ring-progress" cx="18" cy="18" r="15" stroke-dasharray="94.2" stroke-dashoffset="0.94"/></svg>
+                                    <span>99%</span>
+                                </div>
+                            </div>
+                            <h3 class="showcase-title">BioTrace</h3>
+                            <div class="showcase-problem"><strong>Problem:</strong> Microbiome analysis requires specialized labs and is inaccessible for point-of-care diagnostics.</div>
+                            <div class="showcase-solution"><strong>Solution:</strong> Neural network predicting body site origin of microbiome samples with FastQ file upload support and manual feature entry.</div>
+                            <div class="showcase-metrics">
+                                <div class="s-metric"><span class="s-metric-value">99%</span><span class="s-metric-label">Accuracy</span></div>
+                                <div class="s-metric"><span class="s-metric-value">FastQ</span><span class="s-metric-label">Upload</span></div>
+                            </div>
+                            <div class="showcase-stack">
+                                <span class="stack-tag">Neural Networks</span><span class="stack-tag">BioPython</span><span class="stack-tag">Genomics</span>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="showcase-card" data-category="nlp">
+                        <div class="showcase-visual">
+                            <div class="showcase-image-wrapper">
+                                <img src="images/image-removebg-preview.png" alt="Rose AI health assistant" class="showcase-image" loading="lazy">
+                            </div>
+                            <div class="showcase-overlay">
+                                <div class="showcase-actions">
+                                    <a href="https://platform.dasmedhub.com/" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Live Demo</a>
+                                    <a href="https://github.com/Sebukpor" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">GitHub</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="showcase-content">
+                            <div class="showcase-meta">
+                                <span class="showcase-category">NLP Assistant</span>
+                                <div class="showcase-accuracy">
+                                    <svg class="accuracy-ring" viewBox="0 0 36 36" aria-hidden="true"><circle class="ring-bg" cx="18" cy="18" r="15"/><circle class="ring-progress" cx="18" cy="18" r="15" stroke-dasharray="94.2" stroke-dashoffset="3.77"/></svg>
+                                    <span>96%</span>
+                                </div>
+                            </div>
+                            <h3 class="showcase-title">Rose Symptoms Assessment</h3>
+                            <div class="showcase-problem"><strong>Problem:</strong> Patients in remote areas lack immediate access to preliminary health guidance before seeing a doctor.</div>
+                            <div class="showcase-solution"><strong>Solution:</strong> AI-powered virtual assistant helping users assess symptoms, receive preliminary health guidance, and make informed decisions.</div>
+                            <div class="showcase-metrics">
+                                <div class="s-metric"><span class="s-metric-value">LLM</span><span class="s-metric-label">Powered</span></div>
+                                <div class="s-metric"><span class="s-metric-value">24/7</span><span class="s-metric-label">Available</span></div>
+                            </div>
+                            <div class="showcase-stack">
+                                <span class="stack-tag">LLM</span><span class="stack-tag">NLP</span><span class="stack-tag">React</span>
+                            </div>
+                        </div>
+                    </article>
                 </div>
             </div>
         </section>
 
-        <!-- DAS MedHub Section -->
-        <section class="section das-section" id="das">
-            <div class="container">
-                <div class="das-grid">
-                    <div class="das-content fade-in-up">
-                        <span class="section-label">Featured Venture</span>
-                        <h2 class="display-lg" style="margin-bottom: 24px;">DAS MedHub</h2>
-                        <p class="text-secondary" style="font-size: 1.1rem; line-height: 1.7; margin-bottom: 32px;">
-                            Revolutionizing healthcare through AI-powered diagnostics. We're making healthcare more accessible, accurate, and affordable—especially for underserved communities across Africa and beyond.
-                        </p>
-
-                        <div class="das-features">
-                            <div class="das-feature">
-                                <div class="das-feature-icon"><i class="fas fa-brain"></i></div>
-                                <div>
-                                    <h4>AI-Powered Diagnostics</h4>
-                                    <p>State-of-the-art ML models delivering 96-99% accuracy in disease detection.</p>
-                                </div>
-                            </div>
-                            <div class="das-feature">
-                                <div class="das-feature-icon"><i class="fas fa-globe-africa"></i></div>
-                                <div>
-                                    <h4>Built for Africa & Beyond</h4>
-                                    <p>Optimized for resource-limited environments and healthcare disparities.</p>
-                                </div>
-                            </div>
-                            <div class="das-feature">
-                                <div class="das-feature-icon"><i class="fas fa-shield-heart"></i></div>
-                                <div>
-                                    <h4>Privacy-First Design</h4>
-                                    <p>Browser-based inference ensures patient data never leaves the device.</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <a href="http://www.dasmedhub.com/" target="_blank" class="btn btn-primary">
-                            Visit DAS MedHub <i class="fas fa-external-link-alt"></i>
-                        </a>
-
-                        <div class="das-stats">
-                            <div>
-                                <div class="das-stat-value">6+</div>
-                                <div class="das-stat-label">AI Models</div>
-                            </div>
-                            <div>
-                                <div class="das-stat-value">99%</div>
-                                <div class="das-stat-label">Accuracy</div>
-                            </div>
-                            <div>
-                                <div class="das-stat-value">24/7</div>
-                                <div class="das-stat-label">Support</div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="das-visual fade-in-up">
-                        <div class="das-image-frame">
-                            <img src="images/perfect.png" alt="DAS MedHub Platform Interface" loading="lazy">
-                        </div>
-                    </div>
+        <section class="section research" id="research">
+            <div class="section-container">
+                <header class="section-header">
+                    <span class="section-eyebrow">Research Focus</span>
+                    <h2 class="section-title">Advancing AI in Healthcare</h2>
+                    <p class="section-lead">Pioneering research at the intersection of deep learning, medical diagnostics, and ethical AI</p>
+                </header>
+                <div class="research-grid">
+                    <article class="research-card">
+                        <div class="research-number" aria-hidden="true">01</div>
+                        <div class="research-icon" aria-hidden="true"><i class="fas fa-brain"></i></div>
+                        <h3 class="research-title">Deep Learning for Diagnostics</h3>
+                        <p class="research-desc">Developing novel architectures using depthwise separable convolutions and attention mechanisms to achieve state-of-the-art accuracy in multi-class medical image classification while maintaining computational efficiency for edge deployment.</p>
+                    </article>
+                    <article class="research-card">
+                        <div class="research-number" aria-hidden="true">02</div>
+                        <div class="research-icon" aria-hidden="true"><i class="fas fa-shield-halved"></i></div>
+                        <h3 class="research-title">Ethical AI & Bias Mitigation</h3>
+                        <p class="research-desc">Investigating algorithmic fairness in healthcare AI across diverse populations. Creating auditing frameworks and mitigation strategies to ensure equitable diagnostic outcomes regardless of race, geography, or socioeconomic status.</p>
+                    </article>
+                    <article class="research-card">
+                        <div class="research-number" aria-hidden="true">03</div>
+                        <div class="research-icon" aria-hidden="true"><i class="fas fa-lock"></i></div>
+                        <h3 class="research-title">Privacy-Preserving AI</h3>
+                        <p class="research-desc">Pioneering browser-based inference using TensorFlow.js to eliminate data transmission risks. Patient data never leaves the device, enabling HIPAA-compliant diagnostics without infrastructure overhead.</p>
+                    </article>
+                    <article class="research-card">
+                        <div class="research-number" aria-hidden="true">04</div>
+                        <div class="research-icon" aria-hidden="true"><i class="fas fa-globe-africa"></i></div>
+                        <h3 class="research-title">Global Health Equity</h3>
+                        <p class="research-desc">Designing AI systems specifically optimized for resource-limited settings. From low-bandwidth model compression to offline-first architectures, ensuring cutting-edge diagnostics reach the communities that need them most.</p>
+                    </article>
                 </div>
             </div>
         </section>
 
-        <!-- Publications Section -->
-        <section class="section" id="publications">
-            <div class="container">
-                <div class="section-header fade-in-up">
-                    <span class="section-label">Research</span>
-                    <h2 class="display-lg">Publications</h2>
+        <section class="section awards" id="awards">
+            <div class="section-container">
+                <header class="section-header">
+                    <span class="section-eyebrow">Recognition</span>
+                    <h2 class="section-title">Achievements</h2>
+                    <p class="section-lead">Milestones marking the impact of our work in healthcare AI</p>
+                </header>
+                <div class="awards-grid">
+                    <article class="award-card">
+                        <div class="award-icon" aria-hidden="true"><i class="fas fa-trophy"></i></div>
+                        <div class="award-content">
+                            <h3 class="award-title">99.85% Top-1 Accuracy</h3>
+                            <p class="award-desc">Multi-cancer classification framework achieving near-perfect diagnostic accuracy across 26 cancer types</p>
+                        </div>
+                    </article>
+                    <article class="award-card">
+                        <div class="award-icon" aria-hidden="true"><i class="fas fa-medal"></i></div>
+                        <div class="award-content">
+                            <h3 class="award-title">100% Top-5 Accuracy</h3>
+                            <p class="award-desc">Unprecedented performance in ranking correct cancer type within top 5 predictions</p>
+                        </div>
+                    </article>
+                    <article class="award-card">
+                        <div class="award-icon" aria-hidden="true"><i class="fas fa-book-open"></i></div>
+                        <div class="award-content">
+                            <h3 class="award-title">MDPI Diagnostics Publication</h3>
+                            <p class="award-desc">Peer-reviewed research published in leading open-access diagnostics journal</p>
+                        </div>
+                    </article>
+                    <article class="award-card">
+                        <div class="award-icon" aria-hidden="true"><i class="fas fa-rocket"></i></div>
+                        <div class="award-content">
+                            <h3 class="award-title">First Browser-Based Framework</h3>
+                            <p class="award-desc">World's first fully client-side multi-cancer deep learning diagnostic system</p>
+                        </div>
+                    </article>
+                    <article class="award-card">
+                        <div class="award-icon" aria-hidden="true"><i class="fas fa-hand-holding-heart"></i></div>
+                        <div class="award-content">
+                            <h3 class="award-title">Privacy-First Design</h3>
+                            <p class="award-desc">Zero-data-leakage architecture ensuring complete patient confidentiality</p>
+                        </div>
+                    </article>
+                    <article class="award-card">
+                        <div class="award-icon" aria-hidden="true"><i class="fas fa-users"></i></div>
+                        <div class="award-content">
+                            <h3 class="award-title">Youth Ambassador</h3>
+                            <p class="award-desc">Recognized by Extern for leadership in ethical AI advocacy and youth engagement</p>
+                        </div>
+                    </article>
                 </div>
+            </div>
+        </section>
 
-                <div class="pub-card fade-in-up">
-                    <span class="pub-badge">MDPI Diagnostics 2025</span>
-                    <h3 class="pub-title">Browser-Based Multi-Cancer Classification Framework Using Depthwise Separable Convolutions for Precision Diagnostics</h3>
-                    <p class="pub-authors">
-                        <strong>Divine Sebukpor</strong><sup>1</sup>, Ikenna Odezuligbo<sup>2,*</sup>, Maimuna Nagey<sup>3</sup>, Michael Chukwuka<sup>4</sup>, Oluwamayowa Akinsuyi<sup>5</sup>, Blessing Ndubuisi<sup>6</sup>
-                    </p>
-                    
-                    <button class="exp-toggle" onclick="togglePub(this)" aria-expanded="false">
-                        Read Abstract <i class="fas fa-chevron-down"></i>
-                    </button>
-
-                    <div class="pub-abstract">
-                        <p><strong>Background:</strong> Early and accurate cancer detection remains a critical challenge in global healthcare. Deep learning has shown strong diagnostic potential, yet widespread adoption is limited by dependence on high-performance hardware, centralized servers, and data-privacy risks.</p>
-                        <p><strong>Methods:</strong> This study introduces a browser-based multi-cancer classification framework that performs real-time, client-side inference using TensorFlow.js. The proposed model fine-tunes the Xception architecture on a large multi-cancer dataset of over 130,000 histopathological and cytological images spanning 26 cancer types.</p>
-                        <p><strong>Results:</strong> The model achieved a Top-1 accuracy of 99.85% and Top-5 accuracy of 100%, surpassing all comparators while maintaining lightweight computational requirements. Grad-CAM visualizations confirmed that predictions were guided by histopathologically relevant regions.</p>
-                        <p><strong>Conclusions:</strong> This work represents the first fully browser-deployable, privacy-preserving deep learning framework for multi-cancer diagnosis, demonstrating that high-accuracy AI can be achieved without infrastructure overhead.</p>
+        <section class="section publications" id="publications">
+            <div class="section-container">
+                <header class="section-header">
+                    <span class="section-eyebrow">Research</span>
+                    <h2 class="section-title">Publications</h2>
+                    <p class="section-lead">Peer-reviewed research advancing AI in healthcare diagnostics</p>
+                </header>
+                <article class="pub-card">
+                    <div class="pub-accent" aria-hidden="true"></div>
+                    <div class="pub-header">
+                        <div class="pub-journal">
+                            <span class="pub-journal-name">MDPI Diagnostics</span>
+                            <span class="pub-year">2025</span>
+                        </div>
+                        <h3 class="pub-title">Browser-Based Multi-Cancer Classification Framework Using Depthwise Separable Convolutions for Precision Diagnostics</h3>
+                        <p class="pub-authors"><strong>Divine Sebukpor</strong><sup>1</sup>, Ikenna Odezuligbo<sup>2,*</sup>, Maimuna Nagey<sup>3</sup>, Michael Chukwuka<sup>4</sup>, Oluwamayowa Akinsuyi<sup>5</sup>, Blessing Ndubuisi<sup>6</sup></p>
                     </div>
-
+                    <div class="pub-abstract" id="pub-abstract">
+                        <div class="abstract-section"><h4>Background</h4><p>Early and accurate cancer detection remains a critical challenge in global healthcare. Deep learning has shown strong diagnostic potential, yet widespread adoption is limited by dependence on high-performance hardware, centralized servers, and data-privacy risks.</p></div>
+                        <div class="abstract-section"><h4>Methods</h4><p>This study introduces a browser-based multi-cancer classification framework that performs real-time, client-side inference using TensorFlow.js—eliminating the need for external servers or specialized GPUs. The proposed model fine-tunes the Xception architecture, leveraging depthwise separable convolutions for efficient feature extraction, on a large multi-cancer dataset of over 130,000 histopathological and cytological images spanning 26 cancer types.</p></div>
+                        <div class="abstract-section"><h4>Results</h4><p>The model achieved a <strong>Top-1 accuracy of 99.85%</strong> and <strong>Top-5 accuracy of 100%</strong>, surpassing all comparators while maintaining lightweight computational requirements. Grad-CAM visualizations confirmed that predictions were guided by histopathologically relevant regions, reinforcing interpretability and clinical trust.</p></div>
+                        <div class="abstract-section"><h4>Conclusions</h4><p>This work represents the first fully browser-deployable, privacy-preserving deep learning framework for multi-cancer diagnosis, demonstrating that high-accuracy AI can be achieved without infrastructure overhead.</p></div>
+                    </div>
+                    <button class="pub-toggle" aria-expanded="false" aria-controls="pub-abstract"><span class="toggle-text">Expand abstract</span><i class="fas fa-chevron-down" aria-hidden="true"></i></button>
                     <div class="pub-footer">
-                        <span class="pub-doi">DOI: 10.3390/diagnostics15233066</span>
+                        <div class="pub-doi"><span class="doi-label">DOI</span><code class="doi-code">10.3390/diagnostics15233066</code></div>
                         <div class="pub-actions">
-                            <a href="https://doi.org/10.3390/diagnostics15233066" target="_blank" class="btn btn-primary btn-sm">
-                                <i class="fas fa-external-link-alt"></i> Read Paper
-                            </a>
-                            <button class="btn btn-secondary btn-sm" onclick="copyDOI()">
-                                <i class="fas fa-copy"></i> Copy Citation
-                            </button>
+                            <a href="https://doi.org/10.3390/diagnostics15233066" target="_blank" rel="noopener" class="btn btn-primary btn-sm"><i class="fas fa-external-link-alt" aria-hidden="true"></i><span>Read Paper</span></a>
+                            <button class="btn btn-secondary btn-sm" id="copyDoi"><i class="fas fa-copy" aria-hidden="true"></i><span>Copy DOI</span></button>
                         </div>
                     </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="section das" id="das">
+            <div class="section-container">
+                <div class="das-hero">
+                    <div class="das-visual">
+                        <div class="das-image-wrapper">
+                            <img src="images/perfect.png" alt="DAS MedHub platform interface" class="das-image" loading="lazy">
+                        </div>
+                        <div class="das-float-stats" aria-hidden="true">
+                            <div class="f-stat"><span class="f-stat-value">6+</span><span class="f-stat-label">AI Models</span></div>
+                            <div class="f-stat"><span class="f-stat-value">99%</span><span class="f-stat-label">Peak Accuracy</span></div>
+                            <div class="f-stat"><span class="f-stat-value">24/7</span><span class="f-stat-label">Availability</span></div>
+                        </div>
+                    </div>
+                    <div class="das-content">
+                        <span class="das-eyebrow"><i class="fas fa-star" aria-hidden="true"></i>Featured Venture</span>
+                        <h2 class="das-title">DAS medhub</h2>
+                        <p class="das-lead">Revolutionizing healthcare through AI-powered diagnostics. We're making healthcare more accessible, accurate, and affordable—especially for underserved communities across Africa.</p>
+                        <a href="http://www.dasmedhub.com/" target="_blank" rel="noopener" class="btn btn-primary magnetic-btn"><span>Visit DAS medhub</span><i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                    </div>
+                </div>
+                <div class="das-features">
+                    <div class="das-feature-row">
+                        <div class="das-feature-visual"><div class="feature-image-placeholder" aria-hidden="true"><i class="fas fa-brain"></i></div></div>
+                        <div class="das-feature-content">
+                            <h3 class="das-feature-title">AI-Powered Diagnostics</h3>
+                            <p class="das-feature-text">State-of-the-art machine learning models delivering 96–99% accuracy in disease detection. From cancer classification to symptom assessment, every model is rigorously validated on diverse datasets.</p>
+                        </div>
+                    </div>
+                    <div class="das-feature-row reverse">
+                        <div class="das-feature-visual"><div class="feature-image-placeholder" aria-hidden="true"><i class="fas fa-globe-africa"></i></div></div>
+                        <div class="das-feature-content">
+                            <h3 class="das-feature-title">Built for Africa & Beyond</h3>
+                            <p class="das-feature-text">Optimized for resource-limited environments and healthcare disparities. Our browser-based approach means no installation, no expensive hardware, and no reliance on constant internet connectivity.</p>
+                        </div>
+                    </div>
+                    <div class="das-feature-row">
+                        <div class="das-feature-visual"><div class="feature-image-placeholder" aria-hidden="true"><i class="fas fa-shield-heart"></i></div></div>
+                        <div class="das-feature-content">
+                            <h3 class="das-feature-title">Privacy-First Design</h3>
+                            <p class="das-feature-text">Browser-based inference ensures patient data never leaves the device. Zero server dependency means zero data leakage risk—full HIPAA compliance by architecture, not just policy.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="das-cta">
+                    <h3 class="das-cta-title">Ready to transform healthcare?</h3>
+                    <p class="das-cta-text">Join us in making AI diagnostics accessible to every community.</p>
+                    <a href="http://www.dasmedhub.com/" target="_blank" rel="noopener" class="btn btn-primary btn-lg magnetic-btn"><span>Explore the Platform</span><i class="fas fa-arrow-right" aria-hidden="true"></i></a>
                 </div>
             </div>
         </section>
 
-        <!-- Contact Section -->
-        <section class="section" id="contact" style="background: var(--bg-surface);">
-            <div class="container">
-                <div class="section-header text-center fade-in-up">
-                    <span class="section-label" style="justify-content: center;">Get in Touch</span>
-                    <h2 class="display-lg">Let's Work Together</h2>
-                    <p class="text-secondary" style="max-width: 600px; margin: 16px auto 0;">
-                        Interested in collaborations, research opportunities, or speaking engagements? I'd love to hear from you.
-                    </p>
-                </div>
-
+        <section class="section contact" id="contact">
+            <div class="section-container">
+                <header class="section-header">
+                    <span class="section-eyebrow">Get in Touch</span>
+                    <h2 class="section-title">Let's Work Together</h2>
+                    <p class="section-lead">Interested in collaborations, research opportunities, or speaking engagements? I'd love to hear from you.</p>
+                </header>
                 <div class="contact-grid">
-                    <div class="contact-info fade-in-up">
-                        <div class="contact-info-item">
-                            <div class="contact-icon"><i class="fas fa-envelope"></i></div>
-                            <div>
-                                <div class="contact-label">Email</div>
-                                <div class="contact-value">divinesebukpor@gmail.com</div>
+                    <div class="contact-info">
+                        <div class="contact-status"><span class="status-dot" aria-hidden="true"></span><span class="status-text">Available for new projects</span></div>
+                        <div class="contact-methods">
+                            <a href="mailto:divinesebukpor@gmail.com" class="contact-method">
+                                <div class="contact-icon" aria-hidden="true"><i class="fas fa-envelope"></i></div>
+                                <div class="contact-detail"><span class="contact-label">Email</span><span class="contact-value">divinesebukpor@gmail.com</span></div>
+                            </a>
+                            <a href="tel:+917626922236" class="contact-method">
+                                <div class="contact-icon" aria-hidden="true"><i class="fas fa-phone"></i></div>
+                                <div class="contact-detail"><span class="contact-label">Phone</span><span class="contact-value">+91 7626922236</span></div>
+                            </a>
+                            <div class="contact-method">
+                                <div class="contact-icon" aria-hidden="true"><i class="fas fa-location-dot"></i></div>
+                                <div class="contact-detail"><span class="contact-label">Location</span><span class="contact-value">Accra, Ghana</span></div>
                             </div>
                         </div>
-                        <div class="contact-info-item">
-                            <div class="contact-icon"><i class="fas fa-phone"></i></div>
-                            <div>
-                                <div class="contact-label">Phone</div>
-                                <div class="contact-value">+91 7626922236</div>
-                            </div>
-                        </div>
-                        <div class="contact-info-item">
-                            <div class="contact-icon"><i class="fas fa-location-dot"></i></div>
-                            <div>
-                                <div class="contact-label">Location</div>
-                                <div class="contact-value">Accra, Ghana</div>
-                            </div>
-                        </div>
-                        <div class="contact-info-item">
-                            <div class="contact-icon"><i class="fas fa-clock"></i></div>
-                            <div>
-                                <div class="contact-label">Availability</div>
-                                <div class="contact-value">Open to collaborations</div>
+                        <div class="contact-social">
+                            <span class="social-label">Connect</span>
+                            <div class="social-links">
+                                <a href="https://www.linkedin.com/in/divine-sebukpor-344a19227/" target="_blank" rel="noopener" class="social-item" aria-label="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
+                                <a href="https://github.com/Sebukpor" target="_blank" rel="noopener" class="social-item" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+                                <a href="https://x.com/sebukpor" target="_blank" rel="noopener" class="social-item" aria-label="Twitter"><i class="fab fa-x-twitter" aria-hidden="true"></i></a>
+                                <a href="https://www.instagram.com/sebukpor_10/" target="_blank" rel="noopener" class="social-item" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
                             </div>
                         </div>
                     </div>
-
-                    <div class="contact-form fade-in-up">
-                        <form id="contactForm" action="https://formspree.io/f/xgvavbap" method="POST">
-                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
-                                <div class="form-group">
-                                    <label class="form-label" for="name">Name</label>
-                                    <input type="text" id="name" name="name" class="form-input" placeholder="John Doe" required>
-                                </div>
-                                <div class="form-group">
-                                    <label class="form-label" for="email">Email</label>
-                                    <input type="email" id="email" name="email" class="form-input" placeholder="john@example.com" required>
-                                </div>
+                    <div class="contact-form-wrapper">
+                        <form class="contact-form" id="contactForm" action="https://formspree.io/f/xgvavbap" method="POST">
+                            <div class="form-row">
+                                <div class="form-group"><label for="contactName" class="form-label">Name</label><input type="text" id="contactName" name="name" class="form-input" placeholder="Your name" required></div>
+                                <div class="form-group"><label for="contactEmail" class="form-label">Email</label><input type="email" id="contactEmail" name="email" class="form-input" placeholder="your@email.com" required></div>
                             </div>
-                            <div class="form-group">
-                                <label class="form-label" for="subject">Subject</label>
-                                <input type="text" id="subject" name="subject" class="form-input" placeholder="Project collaboration" required>
-                            </div>
-                            <div class="form-group">
-                                <label class="form-label" for="message">Message</label>
-                                <textarea id="message" name="message" class="form-textarea" placeholder="Tell me about your project or idea..." required></textarea>
-                            </div>
-                            <button type="submit" class="btn btn-primary" style="width: 100%;">
-                                Send Message <i class="fas fa-paper-plane"></i>
-                            </button>
+                            <div class="form-group"><label for="contactSubject" class="form-label">Subject</label><input type="text" id="contactSubject" name="subject" class="form-input" placeholder="What's this about?" required></div>
+                            <div class="form-group"><label for="contactMessage" class="form-label">Message</label><textarea id="contactMessage" name="message" class="form-textarea" placeholder="Tell me about your project, idea, or question..." rows="5" required></textarea></div>
+                            <button type="submit" class="btn btn-primary btn-submit magnetic-btn"><span>Send Message</span><i class="fas fa-paper-plane" aria-hidden="true"></i></button>
                         </form>
                     </div>
                 </div>
@@ -1855,254 +682,44 @@
         </section>
     </main>
 
-    <!-- Footer -->
     <footer class="footer">
-        <div class="container">
-            <div class="footer-grid">
+        <div class="footer-container">
+            <div class="footer-main">
                 <div class="footer-brand">
-                    <a href="#hero" class="logo">
-                        <i class="fas fa-cube text-accent"></i>
-                        Divine Sebukpor
-                    </a>
-                    <p class="footer-description">
-                        Innovating healthcare through artificial intelligence to create accessible, accurate, and affordable diagnostic solutions for everyone.
-                    </p>
-                    <div class="footer-social">
-                        <a href="https://www.linkedin.com/in/divine-sebukpor-344a19227/" class="social-link" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">
-                            <i class="fab fa-linkedin-in"></i>
-                        </a>
-                        <a href="https://github.com/Sebukpor" class="social-link" aria-label="GitHub" target="_blank" rel="noopener noreferrer">
-                            <i class="fab fa-github"></i>
-                        </a>
-                        <a href="https://x.com/sebukpor" class="social-link" aria-label="Twitter" target="_blank" rel="noopener noreferrer">
-                            <i class="fab fa-twitter"></i>
-                        </a>
-                    </div>
+                    <span class="footer-logo">DS</span>
+                    <p class="footer-desc">Innovating healthcare through artificial intelligence to create accessible, accurate, and affordable diagnostic solutions for everyone.</p>
                 </div>
-
-                <div>
+                <div class="footer-links-group">
                     <h4 class="footer-title">Navigation</h4>
                     <ul class="footer-links">
-                        <li><a href="#about" class="footer-link">About</a></li>
-                        <li><a href="#experience" class="footer-link">Experience</a></li>
-                        <li><a href="#projects" class="footer-link">Projects</a></li>
-                        <li><a href="#publications" class="footer-link">Research</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#experience">Experience</a></li>
+                        <li><a href="#projects">Projects</a></li>
+                        <li><a href="#publications">Publications</a></li>
                     </ul>
                 </div>
-
-                <div>
+                <div class="footer-links-group">
                     <h4 class="footer-title">Resources</h4>
                     <ul class="footer-links">
-                        <li><a href="#das" class="footer-link">DAS MedHub</a></li>
-                        <li><a href="http://www.dasmedhub.com/" class="footer-link" target="_blank" rel="noopener noreferrer">Platform</a></li>
-                        <li><a href="https://platform.dasmedhub.com/" class="footer-link" target="_blank" rel="noopener noreferrer">Models</a></li>
-                    </ul>
-                </div>
-
-                <div>
-                    <h4 class="footer-title">Legal</h4>
-                    <ul class="footer-links">
-                        <li><a href="#" class="footer-link">Privacy Policy</a></li>
-                        <li><a href="#" class="footer-link">Terms of Service</a></li>
+                        <li><a href="http://www.dasmedhub.com/" target="_blank" rel="noopener">DAS MedHub</a></li>
+                        <li><a href="https://platform.dasmedhub.com/" target="_blank" rel="noopener">Platform</a></li>
+                        <li><a href="https://models.dasmedhub.com/" target="_blank" rel="noopener">Models</a></li>
+                        <li><a href="#contact">Contact</a></li>
                     </ul>
                 </div>
             </div>
-
             <div class="footer-bottom">
-                <p class="footer-copyright">© 2025 Divine Sebukpor. All rights reserved.</p>
-                <p class="footer-copyright">Built with precision and purpose.</p>
+                <p class="footer-copyright">&copy; 2025 Divine Sebukpor. All rights reserved. Built with precision and purpose.</p>
+                <div class="footer-social">
+                    <a href="https://www.linkedin.com/in/divine-sebukpor-344a19227/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
+                    <a href="https://github.com/Sebukpor" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+                    <a href="https://x.com/sebukpor" target="_blank" rel="noopener" aria-label="Twitter"><i class="fab fa-x-twitter" aria-hidden="true"></i></a>
+                </div>
             </div>
         </div>
     </footer>
 
-    <script>
-        // ==========================================
-        // SCROLL PROGRESS & HEADER
-        // ==========================================
-        const scrollProgress = document.getElementById('scrollProgress');
-        const header = document.getElementById('header');
-
-        window.addEventListener('scroll', () => {
-            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
-            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-            const scrolled = (winScroll / height) * 100;
-            scrollProgress.style.width = scrolled + "%";
-
-            if (winScroll > 50) {
-                header.style.background = 'rgba(9, 9, 11, 0.95)';
-            } else {
-                header.style.background = 'rgba(9, 9, 11, 0.8)';
-            }
-        }, { passive: true });
-
-        // ==========================================
-        // SCROLL SPY
-        // ==========================================
-        const sections = document.querySelectorAll('section[id]');
-        const navLinks = document.querySelectorAll('.nav-link');
-
-        window.addEventListener('scroll', () => {
-            let current = '';
-            sections.forEach(section => {
-                const sectionTop = section.offsetTop;
-                if (pageYOffset >= (sectionTop - 200)) {
-                    current = section.getAttribute('id');
-                }
-            });
-
-            navLinks.forEach(link => {
-                link.classList.remove('active');
-                if (link.getAttribute('href').includes(current)) {
-                    link.classList.add('active');
-                }
-            });
-        }, { passive: true });
-
-        // ==========================================
-        // MOBILE MENU
-        // ==========================================
-        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-        const navLinksContainer = document.getElementById('navLinks');
-
-        mobileMenuBtn.addEventListener('click', () => {
-            navLinksContainer.classList.toggle('active');
-            const icon = mobileMenuBtn.querySelector('i');
-            if (navLinksContainer.classList.contains('active')) {
-                icon.classList.remove('fa-bars');
-                icon.classList.add('fa-times');
-            } else {
-                icon.classList.remove('fa-times');
-                icon.classList.add('fa-bars');
-            }
-        });
-
-        document.querySelectorAll('.nav-link').forEach(link => {
-            link.addEventListener('click', () => {
-                navLinksContainer.classList.remove('active');
-                mobileMenuBtn.querySelector('i').classList.remove('fa-times');
-                mobileMenuBtn.querySelector('i').classList.add('fa-bars');
-            });
-        });
-
-        // ==========================================
-        // INTERSECTION OBSERVER (Fade In Up)
-        // ==========================================
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
-        };
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, observerOptions);
-
-        document.querySelectorAll('.fade-in-up').forEach(el => {
-            observer.observe(el);
-        });
-
-        // ==========================================
-        // EXPANDABLE SECTIONS
-        // ==========================================
-        function toggleExp(btn) {
-            const card = btn.closest('.exp-card');
-            const isActive = card.classList.contains('active');
-            
-            // Close all others
-            document.querySelectorAll('.exp-card').forEach(c => {
-                c.classList.remove('active');
-                c.querySelector('.exp-toggle').setAttribute('aria-expanded', 'false');
-                c.querySelector('.exp-toggle').innerHTML = 'View Details <i class="fas fa-chevron-down"></i>';
-            });
-
-            if (!isActive) {
-                card.classList.add('active');
-                btn.setAttribute('aria-expanded', 'true');
-                btn.innerHTML = 'Hide Details <i class="fas fa-chevron-up"></i>';
-            }
-        }
-
-        function togglePub(btn) {
-            const card = btn.closest('.pub-card');
-            const isActive = card.classList.contains('active');
-            
-            if (isActive) {
-                card.classList.remove('active');
-                btn.setAttribute('aria-expanded', ' false');
-                btn.innerHTML = 'Read Abstract <i class="fas fa-chevron-down"></i>';
-            } else {
-                card.classList.add('active');
-                btn.setAttribute('aria-expanded', 'true');
-                btn.innerHTML = 'Hide Abstract <i class="fas fa-chevron-up"></i>';
-            }
-        }
-
-        // ==========================================
-        // COPY DOI
-        // ==========================================
-        function copyDOI() {
-            navigator.clipboard.writeText('10.3390/diagnostics15233066').then(() => {
-                const btn = event.currentTarget;
-                const originalHTML = btn.innerHTML;
-                btn.innerHTML = '<i class="fas fa-check"></i> Copied';
-                btn.style.borderColor = 'var(--success)';
-                btn.style.color = 'var(--success)';
-                
-                setTimeout(() => {
-                    btn.innerHTML = originalHTML;
-                    btn.style.borderColor = '';
-                    btn.style.color = '';
-                }, 2000);
-            });
-        }
-
-        // ==========================================
-        // CUSTOM CURSOR (Desktop Only)
-        // ==========================================
-        if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-            const cursorDot = document.getElementById('cursorDot');
-            const cursorOutline = document.getElementById('cursorOutline');
-
-            window.addEventListener('mousemove', (e) => {
-                const posX = e.clientX;
-                const posY = e.clientY;
-
-                cursorDot.style.left = `${posX}px`;
-                cursorDot.style.top = `${posY}px`;
-
-                cursorOutline.animate({
-                    left: `${posX}px`,
-                    top: `${posY}px`
-                }, { duration: 500, fill: "forwards" });
-            });
-
-            const hoverables = document.querySelectorAll('a, button, .card, .project-card, .bento-item, .exp-card, .pub-card');
-            hoverables.forEach(el => {
-                el.addEventListener('mouseenter', () => cursorOutline.classList.add('hovered'));
-                el.addEventListener('mouseleave', () => cursorOutline.classList.remove('hovered'));
-            });
-        }
-
-        // ==========================================
-        // FORM HANDLING
-        // ==========================================
-        const contactForm = document.getElementById('contactForm');
-        contactForm.addEventListener('submit', (e) => {
-            const btn = contactForm.querySelector('button[type="submit"]');
-            const originalText = btn.innerHTML;
-            
-            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
-            btn.disabled = true;
-            
-            setTimeout(() => {
-                btn.innerHTML = originalText;
-                btn.disabled = false;
-            }, 3000);
-        });
-    </script>
+    <button class="back-to-top" id="backToTop" aria-label="Back to top"><i class="fas fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="app.js"></script>
 </body>
 </html>
