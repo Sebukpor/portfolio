@@ -662,6 +662,7 @@ h1, h2, h3, h4, h5, h6 {
     flex-direction: column;
     align-items: center;
     gap: var(--space-xl);
+    margin-top: clamp(1rem, 3vw, 2.5rem);
 }
 
 .portrait-frame {
