@@ -906,13 +906,53 @@ h1, h2, h3, h4, h5, h6 {
 .expertise-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: var(--space-xl);
+    gap: var(--space-lg);
     margin-top: var(--space-lg);
 }
 
 .expertise-item {
-    text-align: center;
+    text-align: left;
+    padding: var(--space-lg);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.03);
+    position: relative;
+    overflow: hidden;
+    transition: transform var(--duration-base) var(--ease-out),
+                border-color var(--duration-base),
+                background var(--duration-base),
+                box-shadow var(--duration-base);
 }
+
+[data-theme="light"] .expertise-item {
+    background: rgba(2, 6, 23, 0.025);
+}
+
+.expertise-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), transparent);
+    opacity: 0;
+    transition: opacity var(--duration-base);
+}
+
+.expertise-item:hover {
+    transform: translateY(-4px);
+    border-color: var(--border-hover);
+    background: rgba(255, 255, 255, 0.055);
+    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.18);
+}
+
+[data-theme="light"] .expertise-item:hover {
+    background: rgba(2, 6, 23, 0.045);
+    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.08);
+}
+
+.expertise-item:hover::before { opacity: 1; }
 
 .expertise-icon {
     width: 56px;
@@ -924,7 +964,7 @@ h1, h2, h3, h4, h5, h6 {
     color: var(--accent);
     border-radius: var(--radius-lg);
     font-size: 1.5rem;
-    margin: 0 auto var(--space-md);
+    margin: 0 0 var(--space-md);
     border: 1px solid rgba(5,150,105,0.12);
     transition: all var(--duration-base) var(--ease-out);
     box-shadow: 0 4px 16px rgba(5,150,105,0.06);
@@ -938,7 +978,7 @@ h1, h2, h3, h4, h5, h6 {
 
 .expertise-item:hover .expertise-icon {
     background: linear-gradient(135deg, rgba(5,150,105,0.15) 0%, rgba(5,150,105,0.08) 100%);
-    transform: scale(1.1) rotate(5deg);
+    transform: scale(1.08) rotate(5deg);
     box-shadow: 0 8px 24px rgba(5,150,105,0.12);
 }
 
@@ -1566,7 +1606,7 @@ h1, h2, h3, h4, h5, h6 {
     left: 0;
     right: 0;
     height: 80px;
-    background: linear-gradient(to bottom, transparent, var(--bg-card));
+    background: linear-gradient(to bottom, transparent, var(--glass-bg) 70%);
     pointer-events: none;
 }
 
@@ -2417,4 +2457,62 @@ h1, h2, h3, h4, h5, h6 {
    small/low-power devices where jank is most noticeable and least affordable. */
 @media (max-width: 640px) {
     :root { --glass-blur: blur(10px) saturate(1.4); }
+}
+
+/* ============================================
+   HEADER LAYOUT FIX
+   .header-actions had no layout rules at all, so on
+   mobile (once the hamburger button appears next to
+   the theme toggle) the two buttons had zero defined
+   spacing/alignment between them.
+   ============================================ */
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+}
+
+/* ============================================
+   MOBILE / TOUCH FIXES
+   ============================================ */
+
+/* Project card CTAs ("Live Demo" / "GitHub") were only ever shown on
+   :hover, which doesn't exist on touch devices — meaning these buttons
+   were effectively unreachable on phones and tablets. Keep them visible
+   by default wherever there's no real hover capability. */
+@media (hover: none), (pointer: coarse) {
+    .showcase-overlay {
+        opacity: 1;
+        background: linear-gradient(to top, rgba(9,9,11,0.85) 0%, rgba(9,9,11,0.15) 65%, transparent 100%);
+    }
+    .showcase-actions {
+        transform: translateY(0);
+    }
+    [data-theme="light"] .showcase-overlay {
+        background: linear-gradient(to top, rgba(15,23,42,0.75) 0%, rgba(15,23,42,0.1) 65%, transparent 100%);
+    }
+}
+
+/* Prevent metadata rows from clipping/overlapping on narrow cards */
+.exp-meta,
+.showcase-meta,
+.pub-journal {
+    flex-wrap: wrap;
+    row-gap: var(--space-xs);
+}
+
+/* Small phones: tighten spacing further and protect the header from crowding */
+@media (max-width: 380px) {
+    .header-container { padding: 0 var(--space-sm); }
+    .logo { font-size: 1rem; gap: var(--space-xs); }
+    .logo-mark { width: 32px; height: 32px; font-size: 0.8125rem; }
+    .logo-text { display: none; }
+
+    .section-container, .hero-container { padding-left: var(--space-sm); padding-right: var(--space-sm); }
+    .bento-card, .exp-card, .research-card, .award-card, .expertise-item, .metric-card {
+        padding: var(--space-md);
+    }
+    .hero-metrics { grid-template-columns: repeat(2, 1fr); gap: var(--space-sm); }
+    .das-float-stats { padding: var(--space-sm) var(--space-md); gap: var(--space-md); }
+    .contact-form-wrapper { padding: var(--space-md); }
 }

@@ -162,7 +162,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (i % 5 === 4) el.classList.add('reveal-delay-5');
     });
 
-    document.querySelectorAll('.experience-list, .projects-showcase, .research-grid, .awards-grid, .das-features').forEach(el => {
+    document.querySelectorAll('.experience-list, .projects-showcase, .research-grid, .awards-grid, .das-features, .expertise-grid').forEach(el => {
         el.classList.add('stagger-children');
     });
 
