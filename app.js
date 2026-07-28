@@ -146,7 +146,31 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    /* ─── Intersection Observer for Reveals ─── */
+    /* ─── Add reveal / stagger classes BEFORE setting up the observer ───
+       (This ordering matters: an IntersectionObserver only ever watches the
+       elements it was told to .observe() at call-time. These classes used to
+       get added much later in the script, so the observer was watching an
+       empty list — sections only ever appeared if they happened to already
+       be on-screen at the exact moment a 100ms fallback timer fired, which
+       is why it felt random and needed repeated refreshes to "catch" content.) */
+    document.querySelectorAll('.section-header, .bento-card, .exp-card, .showcase-card, .research-card, .award-card, .pub-card, .das-feature-row, .contact-method').forEach((el, i) => {
+        el.classList.add('reveal');
+        if (i % 5 === 0) el.classList.add('reveal-delay-1');
+        if (i % 5 === 1) el.classList.add('reveal-delay-2');
+        if (i % 5 === 2) el.classList.add('reveal-delay-3');
+        if (i % 5 === 3) el.classList.add('reveal-delay-4');
+        if (i % 5 === 4) el.classList.add('reveal-delay-5');
+    });
+
+    document.querySelectorAll('.experience-list, .projects-showcase, .research-grid, .awards-grid, .das-features').forEach(el => {
+        el.classList.add('stagger-children');
+    });
+
+    /* ─── Intersection Observer for Reveals ───
+       Now that the elements above already carry the .reveal/.stagger-children
+       classes, observe() finds them for real. Per spec, IntersectionObserver
+       fires an initial callback immediately for anything already on-screen,
+       so above-the-fold sections reveal on first paint with no timers needed. */
     const revealObserver = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
@@ -423,28 +447,4 @@ document.addEventListener('DOMContentLoaded', () => {
     updateScrollProgress();
     updateHeader();
     updateActiveNav();
-
-    // Add reveal classes to elements
-    document.querySelectorAll('.section-header, .bento-card, .exp-card, .showcase-card, .research-card, .award-card, .pub-card, .das-feature-row, .contact-method').forEach((el, i) => {
-        el.classList.add('reveal');
-        if (i % 5 === 0) el.classList.add('reveal-delay-1');
-        if (i % 5 === 1) el.classList.add('reveal-delay-2');
-        if (i % 5 === 2) el.classList.add('reveal-delay-3');
-        if (i % 5 === 3) el.classList.add('reveal-delay-4');
-        if (i % 5 === 4) el.classList.add('reveal-delay-5');
-    });
-
-    document.querySelectorAll('.experience-list, .projects-showcase, .research-grid, .awards-grid, .das-features').forEach(el => {
-        el.classList.add('stagger-children');
-    });
-
-    // Trigger initial reveal check
-    setTimeout(() => {
-        document.querySelectorAll('.reveal, .stagger-children').forEach(el => {
-            const rect = el.getBoundingClientRect();
-            if (rect.top < window.innerHeight) {
-                el.classList.add('visible');
-            }
-        });
-    }, 100);
 });
