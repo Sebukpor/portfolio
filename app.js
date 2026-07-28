@@ -6,6 +6,22 @@
 document.addEventListener('DOMContentLoaded', () => {
     'use strict';
 
+    /* ─── Page Loader ─── */
+    const pageLoader = document.getElementById('pageLoader');
+    if (pageLoader) {
+        let loaderHidden = false;
+        const hideLoader = () => {
+            if (loaderHidden) return;
+            loaderHidden = true;
+            pageLoader.classList.add('is-hidden');
+            setTimeout(() => { pageLoader.style.display = 'none'; }, 500);
+        };
+        // Hide once everything (fonts, images, styles) has actually loaded...
+        window.addEventListener('load', hideLoader, { once: true });
+        // ...but never make people wait more than 2s regardless of network conditions.
+        setTimeout(hideLoader, 2000);
+    }
+
     /* ─── Theme Toggle ─── */
     const themeToggle = document.getElementById('themeToggle');
     const htmlElement = document.documentElement;
@@ -82,11 +98,9 @@ document.addEventListener('DOMContentLoaded', () => {
         const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
         scrollProgressBar.style.width = progress + '%';
     }
-    window.addEventListener('scroll', updateScrollProgress, { passive: true });
 
     /* ─── Header Scroll Effect ─── */
     const header = document.getElementById('header');
-    let lastScroll = 0;
     function updateHeader() {
         const currentScroll = window.scrollY;
         if (currentScroll > 50) {
@@ -94,9 +108,7 @@ document.addEventListener('DOMContentLoaded', () => {
         } else {
             header.classList.remove('scrolled');
         }
-        lastScroll = currentScroll;
     }
-    window.addEventListener('scroll', updateHeader, { passive: true });
 
     /* ─── Mobile Menu ─── */
     const menuToggle = document.getElementById('menuToggle');
@@ -133,7 +145,6 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     }
-    window.addEventListener('scroll', updateActiveNav, { passive: true });
 
     /* ─── Intersection Observer for Reveals ─── */
     const revealObserver = new IntersectionObserver((entries) => {
@@ -329,7 +340,6 @@ document.addEventListener('DOMContentLoaded', () => {
             backToTop.classList.remove('visible');
         }
     }
-    window.addEventListener('scroll', toggleBackToTop, { passive: true });
     backToTop.addEventListener('click', () => {
         window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
     });
@@ -353,16 +363,34 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     /* ─── Parallax Effects ─── */
-    if (!prefersReducedMotion) {
-        const parallaxElements = document.querySelectorAll('.hero-gradient, .portrait-glow');
-        window.addEventListener('scroll', () => {
-            const scrollY = window.scrollY;
-            parallaxElements.forEach(el => {
-                const speed = el.classList.contains('hero-gradient') ? 0.3 : 0.1;
-                el.style.transform = `translateY(${scrollY * speed}px)`;
-            });
-        }, { passive: true });
+    const parallaxElements = !prefersReducedMotion
+        ? document.querySelectorAll('.hero-gradient, .portrait-glow')
+        : [];
+    function updateParallax() {
+        const scrollY = window.scrollY;
+        parallaxElements.forEach(el => {
+            const speed = el.classList.contains('hero-gradient') ? 0.3 : 0.1;
+            el.style.transform = `translateY(${scrollY * speed}px)`;
+        });
     }
+
+    /* ─── Single rAF-throttled scroll handler ───
+       Combines progress bar, header, nav spy, back-to-top and parallax
+       into one listener so scroll doesn't trigger repeated layout reads/writes. */
+    let scrollTicking = false;
+    function onScroll() {
+        if (scrollTicking) return;
+        scrollTicking = true;
+        requestAnimationFrame(() => {
+            updateScrollProgress();
+            updateHeader();
+            updateActiveNav();
+            toggleBackToTop();
+            if (parallaxElements.length) updateParallax();
+            scrollTicking = false;
+        });
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
 
     /* ─── Accuracy Ring Animation ─── */
     const ringObserver = new IntersectionObserver((entries) => {
