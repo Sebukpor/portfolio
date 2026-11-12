@@ -153,7 +153,7 @@ document.addEventListener('DOMContentLoaded', () => {
        empty list — sections only ever appeared if they happened to already
        be on-screen at the exact moment a 100ms fallback timer fired, which
        is why it felt random and needed repeated refreshes to "catch" content.) */
-    document.querySelectorAll('.section-header, .bento-card, .exp-card, .showcase-card, .research-card, .award-card, .pub-card, .das-feature-row, .contact-method').forEach((el, i) => {
+    document.querySelectorAll('.section-header, .bento-card, .exp-card, .showcase-card, .research-card, .award-card, .speaking-card, .edu-card, .pub-card, .das-feature-row, .contact-method').forEach((el, i) => {
         el.classList.add('reveal');
         if (i % 5 === 0) el.classList.add('reveal-delay-1');
         if (i % 5 === 1) el.classList.add('reveal-delay-2');
