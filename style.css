@@ -1231,7 +1231,7 @@ h1, h2, h3, h4, h5, h6 {
 .showcase-visual {
     position: relative;
     overflow: hidden;
-    aspect-ratio: 16/10;
+    aspect-ratio: 16/8.5;
 }
 
 .showcase-image-wrapper {
@@ -1283,7 +1283,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .showcase-content {
-    padding: var(--space-xl);
+    padding: var(--space-lg);
     flex: 1;
     display: flex;
     flex-direction: column;
@@ -1293,7 +1293,7 @@ h1, h2, h3, h4, h5, h6 {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: var(--space-md);
+    margin-bottom: var(--space-sm);
 }
 
 .showcase-category {
@@ -1340,8 +1340,15 @@ h1, h2, h3, h4, h5, h6 {
 .showcase-title {
     font-size: 1.25rem;
     font-weight: 600;
-    margin-bottom: var(--space-md);
+    margin-bottom: var(--space-xs);
     color: var(--text-primary);
+}
+
+.showcase-summary {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: var(--space-sm);
 }
 
 .showcase-problem,
@@ -1360,9 +1367,10 @@ h1, h2, h3, h4, h5, h6 {
 
 .showcase-metrics {
     display: flex;
+    align-items: center;
     gap: var(--space-lg);
-    margin: var(--space-lg) 0;
-    padding: var(--space-md) 0;
+    margin: var(--space-sm) 0;
+    padding: var(--space-sm) 0;
     border-top: 1px solid var(--border);
     border-bottom: 1px solid var(--border);
 }
@@ -1386,6 +1394,48 @@ h1, h2, h3, h4, h5, h6 {
     text-transform: uppercase;
     letter-spacing: 0.05em;
     margin-top: 4px;
+}
+
+.showcase-details {
+    margin-top: auto;
+    padding-top: var(--space-sm);
+}
+
+.showcase-details summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    width: 100%;
+    color: var(--accent);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+}
+
+.showcase-details summary::-webkit-details-marker {
+    display: none;
+}
+
+.showcase-details summary::after {
+    content: '+';
+    font-size: 1.125rem;
+    font-weight: 400;
+    line-height: 1;
+    transition: transform var(--duration-base) var(--ease-out);
+}
+
+.showcase-details[open] summary::after {
+    transform: rotate(45deg);
+}
+
+.showcase-details-content {
+    padding-top: var(--space-md);
+}
+
+.showcase-details-content .showcase-stack {
+    margin-top: var(--space-md);
 }
 
 .showcase-stack {

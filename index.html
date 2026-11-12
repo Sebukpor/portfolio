@@ -336,16 +336,22 @@
                                 </div>
                             </div>
                             <h3 class="showcase-title">Multi-Cancer Detection</h3>
-                            <div class="showcase-problem"><strong>Problem:</strong> Early cancer detection requires expensive infrastructure and specialized pathologists, limiting access in underserved regions.</div>
-                            <div class="showcase-solution"><strong>Solution:</strong> Browser-based framework using depthwise separable convolutions to identify 26 cancer types from histopathological images with client-side inference.</div>
+                            <p class="showcase-summary">Classifies 26 cancer types from tissue images with efficient, browser-based inference.</p>
                             <div class="showcase-metrics">
                                 <div class="s-metric"><span class="s-metric-value">130K+</span><span class="s-metric-label">Images Trained</span></div>
                                 <div class="s-metric"><span class="s-metric-value">26</span><span class="s-metric-label">Cancer Types</span></div>
                                 <div class="s-metric"><span class="s-metric-value">100%</span><span class="s-metric-label">Top-5 Accuracy</span></div>
                             </div>
-                            <div class="showcase-stack">
-                                <span class="stack-tag">TensorFlow.js</span><span class="stack-tag">Xception</span><span class="stack-tag">Grad-CAM</span><span class="stack-tag">Python</span>
-                            </div>
+                            <details class="showcase-details">
+                                <summary>Project details</summary>
+                                <div class="showcase-details-content">
+                                    <p class="showcase-problem"><strong>Challenge:</strong> Early cancer detection can depend on expensive infrastructure and specialist access, limiting availability in underserved regions.</p>
+                                    <p class="showcase-solution"><strong>Approach:</strong> A depthwise-separable convolution framework classifies histopathological images using client-side inference.</p>
+                                    <div class="showcase-stack">
+                                        <span class="stack-tag">TensorFlow.js</span><span class="stack-tag">Xception</span><span class="stack-tag">Grad-CAM</span><span class="stack-tag">Python</span>
+                                    </div>
+                                </div>
+                            </details>
                         </div>
                     </article>
                     <article class="showcase-card" data-category="diagnostics">
@@ -369,15 +375,21 @@
                                 </div>
                             </div>
                             <h3 class="showcase-title">Diabetes Prediction</h3>
-                            <div class="showcase-problem"><strong>Problem:</strong> Diabetes often goes undiagnosed until complications arise, particularly in communities with limited screening access.</div>
-                            <div class="showcase-solution"><strong>Solution:</strong> Advanced AI analyzing patient medical data to predict diabetes risk, enabling early intervention and prevention strategies.</div>
+                            <p class="showcase-summary">Assesses diabetes risk from patient data to support earlier screening and follow-up.</p>
                             <div class="showcase-metrics">
                                 <div class="s-metric"><span class="s-metric-value">96%</span><span class="s-metric-label">Accuracy</span></div>
                                 <div class="s-metric"><span class="s-metric-value">Real-time</span><span class="s-metric-label">Assessment</span></div>
                             </div>
-                            <div class="showcase-stack">
-                                <span class="stack-tag">Scikit-learn</span><span class="stack-tag">Pandas</span><span class="stack-tag">Flask</span>
-                            </div>
+                            <details class="showcase-details">
+                                <summary>Project details</summary>
+                                <div class="showcase-details-content">
+                                    <p class="showcase-problem"><strong>Challenge:</strong> Diabetes can go undiagnosed until complications arise, especially where routine screening is limited.</p>
+                                    <p class="showcase-solution"><strong>Approach:</strong> An AI assessment of patient medical data estimates diabetes risk to support early intervention.</p>
+                                    <div class="showcase-stack">
+                                        <span class="stack-tag">Scikit-learn</span><span class="stack-tag">Pandas</span><span class="stack-tag">Flask</span>
+                                    </div>
+                                </div>
+                            </details>
                         </div>
                     </article>
                     <article class="showcase-card" data-category="imaging">
@@ -401,15 +413,21 @@
                                 </div>
                             </div>
                             <h3 class="showcase-title">Chest Abnormality Detection</h3>
-                            <div class="showcase-problem"><strong>Problem:</strong> Radiologist shortages in developing nations lead to delayed diagnosis of critical chest conditions.</div>
-                            <div class="showcase-solution"><strong>Solution:</strong> CNN analyzing chest X-rays to identify 14 different abnormalities with high precision, reducing diagnostic time.</div>
+                            <p class="showcase-summary">Analyzes chest X-rays for 14 abnormality categories with rapid inference.</p>
                             <div class="showcase-metrics">
                                 <div class="s-metric"><span class="s-metric-value">14</span><span class="s-metric-label">Abnormalities</span></div>
                                 <div class="s-metric"><span class="s-metric-value">&lt;2s</span><span class="s-metric-label">Inference</span></div>
                             </div>
-                            <div class="showcase-stack">
-                                <span class="stack-tag">CNN</span><span class="stack-tag">TensorFlow</span><span class="stack-tag">DICOM</span>
-                            </div>
+                            <details class="showcase-details">
+                                <summary>Project details</summary>
+                                <div class="showcase-details-content">
+                                    <p class="showcase-problem"><strong>Challenge:</strong> Limited radiology capacity can delay the assessment of critical chest conditions.</p>
+                                    <p class="showcase-solution"><strong>Approach:</strong> A CNN analyzes chest X-rays and generates structured, radiology-oriented outputs as clinical decision support.</p>
+                                    <div class="showcase-stack">
+                                        <span class="stack-tag">CNN</span><span class="stack-tag">TensorFlow</span><span class="stack-tag">DICOM</span>
+                                    </div>
+                                </div>
+                            </details>
                         </div>
                     </article>
                     <article class="showcase-card" data-category="imaging">
@@ -433,15 +451,21 @@
                                 </div>
                             </div>
                             <h3 class="showcase-title">Malaria Detection</h3>
-                            <div class="showcase-problem"><strong>Problem:</strong> Malaria diagnosis in rural Africa depends on scarce microscopists, causing treatment delays.</div>
-                            <div class="showcase-solution"><strong>Solution:</strong> Deep learning model analyzing blood smear images to detect malaria parasites, providing rapid diagnosis in resource-limited settings.</div>
+                            <p class="showcase-summary">Screens blood-smear images for malaria parasites to support faster assessment.</p>
                             <div class="showcase-metrics">
                                 <div class="s-metric"><span class="s-metric-value">97%</span><span class="s-metric-label">Accuracy</span></div>
                                 <div class="s-metric"><span class="s-metric-value">Rapid</span><span class="s-metric-label">Screening</span></div>
                             </div>
-                            <div class="showcase-stack">
-                                <span class="stack-tag">CNN</span><span class="stack-tag">OpenCV</span><span class="stack-tag">Mobile-Optimized</span>
-                            </div>
+                            <details class="showcase-details">
+                                <summary>Project details</summary>
+                                <div class="showcase-details-content">
+                                    <p class="showcase-problem"><strong>Challenge:</strong> A shortage of microscopy expertise can slow malaria diagnosis in rural settings.</p>
+                                    <p class="showcase-solution"><strong>Approach:</strong> A deep-learning model analyzes blood-smear images for malaria parasites, designed for resource-limited deployment.</p>
+                                    <div class="showcase-stack">
+                                        <span class="stack-tag">CNN</span><span class="stack-tag">OpenCV</span><span class="stack-tag">Mobile-Optimized</span>
+                                    </div>
+                                </div>
+                            </details>
                         </div>
                     </article>
                     <article class="showcase-card" data-category="diagnostics">
@@ -465,15 +489,21 @@
                                 </div>
                             </div>
                             <h3 class="showcase-title">BioTrace</h3>
-                            <div class="showcase-problem"><strong>Problem:</strong> Microbiome analysis requires specialized labs and is inaccessible for point-of-care diagnostics.</div>
-                            <div class="showcase-solution"><strong>Solution:</strong> Neural network predicting body site origin of microbiome samples with FastQ file upload support and manual feature entry.</div>
+                            <p class="showcase-summary">Predicts whether microbiome samples originate from stool, oral, nasal, or skin sites.</p>
                             <div class="showcase-metrics">
                                 <div class="s-metric"><span class="s-metric-value">99%</span><span class="s-metric-label">Accuracy</span></div>
                                 <div class="s-metric"><span class="s-metric-value">FastQ</span><span class="s-metric-label">Upload</span></div>
                             </div>
-                            <div class="showcase-stack">
-                                <span class="stack-tag">Neural Networks</span><span class="stack-tag">BioPython</span><span class="stack-tag">Genomics</span>
-                            </div>
+                            <details class="showcase-details">
+                                <summary>Project details</summary>
+                                <div class="showcase-details-content">
+                                    <p class="showcase-problem"><strong>Challenge:</strong> Microbiome analysis often requires specialized laboratory capabilities.</p>
+                                    <p class="showcase-solution"><strong>Approach:</strong> A neural network classifies sample origin using sequencing-derived features, with FastQ upload and manual feature entry.</p>
+                                    <div class="showcase-stack">
+                                        <span class="stack-tag">Neural Networks</span><span class="stack-tag">BioPython</span><span class="stack-tag">Genomics</span>
+                                    </div>
+                                </div>
+                            </details>
                         </div>
                     </article>
                     <article class="showcase-card" data-category="nlp">
@@ -497,15 +527,21 @@
                                 </div>
                             </div>
                             <h3 class="showcase-title">Rose Symptoms Assessment</h3>
-                            <div class="showcase-problem"><strong>Problem:</strong> Patients in remote areas lack immediate access to preliminary health guidance before seeing a doctor.</div>
-                            <div class="showcase-solution"><strong>Solution:</strong> AI-powered virtual assistant helping users assess symptoms, receive preliminary health guidance, and make informed decisions.</div>
+                            <p class="showcase-summary">Provides preliminary symptom guidance to help users prepare for clinical care.</p>
                             <div class="showcase-metrics">
                                 <div class="s-metric"><span class="s-metric-value">LLM</span><span class="s-metric-label">Powered</span></div>
                                 <div class="s-metric"><span class="s-metric-value">24/7</span><span class="s-metric-label">Available</span></div>
                             </div>
-                            <div class="showcase-stack">
-                                <span class="stack-tag">LLM</span><span class="stack-tag">NLP</span><span class="stack-tag">React</span>
-                            </div>
+                            <details class="showcase-details">
+                                <summary>Project details</summary>
+                                <div class="showcase-details-content">
+                                    <p class="showcase-problem"><strong>Challenge:</strong> People in remote areas may not have timely access to preliminary health guidance.</p>
+                                    <p class="showcase-solution"><strong>Approach:</strong> An AI assistant supports symptom assessment and preliminary guidance, helping users make informed decisions about seeking care.</p>
+                                    <div class="showcase-stack">
+                                        <span class="stack-tag">LLM</span><span class="stack-tag">NLP</span><span class="stack-tag">React</span>
+                                    </div>
+                                </div>
+                            </details>
                         </div>
                     </article>
                 </div>
