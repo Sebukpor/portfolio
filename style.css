@@ -581,7 +581,7 @@ body.no-scroll { overflow: hidden; }
     box-shadow: var(--shadow-md);
     max-width: 230px;
 }
-.portrait-card-a { top: 30px; right: -30px; }
+.portrait-card-a { bottom: 36px; right: -30px; }
 .portrait-card-b { bottom: 36px; left: -30px; }
 
 .pc-icon {
@@ -1632,9 +1632,11 @@ a.contact-method:hover { transform: translateX(4px); border-color: var(--border-
 
     .brand-name { display: none; }
 
-    .portrait-card-a { top: 12px; right: 12px; }
+    .portrait-card-a { bottom: 86px; right: 12px; }
     .portrait-card-b { bottom: 12px; left: 12px; }
-    .portrait-card { max-width: 200px; padding: 10px 13px; }
+    .portrait-card { padding: 10px 13px; }
+    .portrait-card .pc-text strong,
+    .portrait-card .pc-text span { white-space: nowrap; }
 
     .form-row { grid-template-columns: 1fr; }
 
