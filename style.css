@@ -207,7 +207,8 @@ code { font-family: var(--font-mono); }
     background: var(--bg-soft);
     color: var(--ink-2);
     white-space: nowrap;
-}\n.tag .icon { width: 13px; height: 13px; }
+}
+.tag .icon { width: 13px; height: 13px; }
 
 .tag-accent { background: var(--accent-soft); color: var(--accent-strong); }
 
