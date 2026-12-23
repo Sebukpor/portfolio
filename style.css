@@ -412,6 +412,7 @@ body.no-scroll { overflow: hidden; }
 .mobile-nav.is-open .mobile-nav-list li:nth-child(8) a { transition-delay: 0.33s; }
 .mobile-nav.is-open .mobile-nav-list li:nth-child(9) a { transition-delay: 0.37s; }
 .mobile-nav.is-open .mobile-nav-list li:nth-child(10) a { transition-delay: 0.41s; }
+.mobile-nav.is-open .mobile-nav-list li:nth-child(11) a { transition-delay: 0.45s; }
 
 /* ------------------------------------------------------------
    8. HERO
@@ -1252,6 +1253,173 @@ body.no-scroll { overflow: hidden; }
 .pub-actions { display: flex; gap: 10px; flex-wrap: wrap; }
 
 /* ------------------------------------------------------------
+   18b. WRITING & ESSAYS
+   ------------------------------------------------------------ */
+.essay-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: transform 0.35s var(--ease-out), box-shadow 0.35s ease, border-color 0.3s ease;
+}
+.essay-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--border-strong);
+}
+
+.essay-media {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: clamp(22px, 3vw, 32px);
+    background: linear-gradient(160deg, var(--panel) 0%, var(--bg-soft) 100%);
+    overflow: hidden;
+    border-right: 1px solid var(--border);
+}
+.essay-media img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    display: block;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-lg);
+    transition: transform 0.7s var(--ease-out), box-shadow 0.4s ease;
+}
+.essay-card:hover .essay-media img {
+    transform: scale(1.025);
+    box-shadow: 0 24px 55px rgba(27, 27, 24, 0.18);
+}
+[data-theme="dark"] .essay-card:hover .essay-media img {
+    box-shadow: 0 24px 55px rgba(0, 0, 0, 0.58);
+}
+.essay-media-caption {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--muted);
+    letter-spacing: 0.02em;
+}
+.essay-media-caption strong {
+    color: var(--ink-2);
+    font-weight: 600;
+}
+
+.essay-body {
+    display: flex;
+    flex-direction: column;
+    padding: clamp(26px, 3.6vw, 40px);
+}
+
+.essay-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.essay-badges .tag .icon { width: 12px; height: 12px; }
+
+.essay-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.45rem, 2.6vw, 1.95rem);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.018em;
+}
+.essay-title a { transition: color 0.25s ease; }
+.essay-title a:hover { color: var(--accent); }
+
+.essay-subtitle {
+    margin-top: 8px;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1.05rem;
+    color: var(--accent-strong);
+    line-height: 1.45;
+}
+
+.essay-excerpt {
+    margin-top: 16px;
+    font-size: 0.95rem;
+    color: var(--ink-2);
+    line-height: 1.7;
+}
+
+.essay-quote {
+    margin-top: 18px;
+    padding: 12px 16px;
+    border-left: 3px solid var(--accent);
+    background: var(--bg-soft);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--ink);
+    line-height: 1.5;
+}
+
+.essay-expander { margin-top: 18px; }
+.essay-theme-list { display: grid; gap: 12px; padding: 6px 2px 2px; }
+.essay-theme-list li {
+    position: relative;
+    padding-left: 16px;
+    font-size: 0.9rem;
+    color: var(--ink-2);
+    line-height: 1.6;
+}
+.essay-theme-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.62em;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+}
+.essay-theme-list strong { color: var(--ink); font-weight: 650; }
+
+.essay-footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+}
+
+.writing-strip {
+    margin-top: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 22px 26px;
+}
+.writing-strip-text { max-width: 64ch; }
+.writing-strip-text h3 {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-family: var(--font-display);
+    font-size: 1.12rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+.writing-strip-text h3 .icon { width: 16px; height: 16px; color: var(--accent); }
+.writing-strip-text p { margin-top: 6px; font-size: 0.9rem; color: var(--muted); }
+
+/* ------------------------------------------------------------
    19. DAS MEDHUB
    ------------------------------------------------------------ */
 .das-hero {
@@ -1599,10 +1767,13 @@ a.contact-method:hover { transform: translateX(4px); border-color: var(--border-
     .das-hero { grid-template-columns: 1fr; }
     .das-visual { max-width: 560px; margin-inline: auto; }
 
+    .essay-card { grid-template-columns: 1fr; }
+    .essay-media { border-right: 0; border-bottom: 1px solid var(--border); }
+
     .contact-grid { grid-template-columns: 1fr; }
 }
 
-@media (max-width: 900px) {
+@media (max-width: 960px) {
     .site-nav { display: none; }
     .nav-toggle { display: inline-flex; }
     .header-cta { display: none; }

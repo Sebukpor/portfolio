@@ -29,7 +29,7 @@ A fast, accessible, single-page portfolio showcasing AI-powered healthcare proje
 
 ## Sections
 
-Hero · About · Experience · Projects (filterable) · Research · Awards · Speaking · Education · Publications · DAS MedHub · Contact
+Hero · About · Experience · Projects (filterable) · Research · Awards · Speaking · Education · Publications · Writing · DAS MedHub · Contact
 
 ## Development
 
